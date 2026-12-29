@@ -179,7 +179,7 @@ body.ywp-over .yw-cv{padding-top:0}
 :where(.yw-base) :where(table){width:100%;margin-bottom:35px;border-collapse:collapse;border-spacing:0;line-height:1.4}
 :where(.yw-base) :where(thead,tbody,tfoot,tr){vertical-align:baseline}
 :where(.yw-base) :where(caption){text-align:left}
-:where(.yw-base) :where(th){padding:15px 10px;border-bottom:2px solid rgba(0,0,0,.075);color:#242424;font-size:16px;text-align:left}:where(.yw-base) :where(thead th){text-transform:uppercase}
+:where(.yw-base) :where(th){padding:15px 10px;border-bottom:2px solid rgba(0,0,0,.075);color:#242424;text-align:left}:where(.yw-base) :where(thead th){font-size:16px;text-transform:uppercase}
 :where(.yw-base) :where(td){padding:15px 12px;border-bottom:1px solid rgba(0,0,0,.105);text-align:left}
 :where(.yw-base) :where(label){display:block;margin-bottom:5px;color:#242424;vertical-align:middle}
 :where(.yw-base) :where(legend){padding:0 15px;color:#242424;font-size:22px;font-weight:700;line-height:1.4}
