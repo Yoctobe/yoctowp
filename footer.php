@@ -11,12 +11,29 @@ if ( ! empty( $ywp_site['ask'] ) && get_theme_mod( 'ywp_ask', 1 ) ) : ?>
 <aside class="yw-ask">
 	<div class="yw-in yw-ask-in">
 		<div>
+			<?php if ( ! empty( $ywp_site['ask'][5] ) ) : ?>
+				<p class="yw-ask-k"><?php echo esc_html( $ywp_site['ask'][5] ); ?></p>
+			<?php endif; ?>
 			<h2><?php echo esc_html( $ywp_site['ask'][0] ); ?></h2>
 			<p><?php echo esc_html( $ywp_site['ask'][1] ); ?></p>
 		</div>
-		<a class="yw-cta" href="<?php echo esc_url( ywp_url( $ywp_site['ask'][3] ) ); ?>"><?php echo esc_html( $ywp_site['ask'][2] ); ?></a>
+		<div class="yw-ask-b">
+			<a class="yw-cta" href="<?php echo esc_url( ywp_url( $ywp_site['ask'][3] ) ); ?>"><?php echo esc_html( $ywp_site['ask'][2] ); ?></a>
+			<?php foreach ( (array) ( isset( $ywp_site['ask'][4] ) ? $ywp_site['ask'][4] : array() ) as $ywp_b ) : ?>
+				<a class="yw-cta yw-cta--line" href="<?php echo esc_url( ywp_url( $ywp_b[1] ) ); ?>"><?php echo esc_html( $ywp_b[0] ); ?></a>
+			<?php endforeach; ?>
+		</div>
 	</div>
 </aside>
+<?php endif; ?>
+<?php if ( ! empty( $ywp_site['badges'] ) ) : ?>
+<div class="yw-badges">
+	<ul class="yw-in">
+		<?php foreach ( $ywp_site['badges'] as $ywp_b ) : ?>
+			<li><?php if ( $ywp_b[2] ) : ?><a href="<?php echo esc_url( ywp_url( $ywp_b[2] ) ); ?>"><?php endif; ?><img src="<?php echo esc_url( ywp_url( $ywp_b[0] ) ); ?>" alt="<?php echo esc_attr( $ywp_b[1] ); ?>" height="38" loading="lazy" decoding="async"><?php if ( $ywp_b[2] ) : ?></a><?php endif; ?></li>
+		<?php endforeach; ?>
+	</ul>
+</div>
 <?php endif; ?>
 <footer class="yw-ft">
 	<?php if ( ! empty( $ywp_f['cols'] ) || ! empty( $ywp_f['address'] ) ) : ?>
@@ -24,6 +41,9 @@ if ( ! empty( $ywp_site['ask'] ) && get_theme_mod( 'ywp_ask', 1 ) ) : ?>
 		<div>
 			<?php if ( ! empty( $ywp_f['logo'] ) ) : ?>
 				<img class="yw-ft-logo" src="<?php echo esc_url( ywp_url( $ywp_f['logo'] ) ); ?>" alt="Yoctobe" width="190" height="24" loading="lazy" decoding="async">
+			<?php endif; ?>
+			<?php if ( ! empty( $ywp_f['tagline'] ) ) : ?>
+				<p class="yw-ft-tag"><?php echo esc_html( $ywp_f['tagline'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( ! empty( $ywp_f['address'] ) ) : ?>
 				<address><?php echo esc_html( $ywp_f['address'] ); ?></address>

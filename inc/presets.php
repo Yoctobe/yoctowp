@@ -26,6 +26,7 @@ function ywp_site() {
 		'mail'    => array(),
 		'cta'     => array(),
 		'ask'     => array(),
+		'badges'  => array(),
 		'footer'  => array(),
 	);
 	$yoctobe = array(
@@ -100,12 +101,112 @@ function ywp_site() {
 			) + $yoctobe,
 		) );
 	} elseif ( false !== strpos( $host, 'prolablis.' ) ) {
-		$site['accent'] = '#42836a';
-		$site['legacy'] = true;
-		$site['footer'] = $yoctobe;
+		$f    = '/fonctionnalites/';
+		$site = array_merge( $site, array(
+			'accent'  => '#42836a',
+			'logo'    => '/wp-content/uploads/2026/12/prolab-lis-logo-color.svg',
+			'logo_wh' => array( 220, 52 ),
+			'col'     => 887,
+			'post_font'   => 15.4,
+			'head_weight' => 600,
+			'over'    => true,
+			'legacy'  => true,
+			'mail'    => array( 'contact@prolablis.com', $fr ? 'Disponibles 24h/24 et 7j/7' : 'We are online 24h/7' ),
+			'cta'     => array( 'Contact', '/contact-us/' ),
+			'ask'     => $fr
+				? array( 'Parlons de votre laboratoire', 'Demandez une démonstration ou contactez-nous pour un devis, une intégration automate ou un déploiement multi-sites.', 'Nous contacter', '/contact-us/', array( array( 'Démo Desktop', '/demonstration/#demo-desktop' ), array( 'Démo Cloud', '/demonstration/#demo-cloud' ) ), 'Prolab LIS' )
+				: array( 'Let us talk about your laboratory', 'Ask for a demonstration, or contact us for a quote, an analyser integration or a multi-site roll-out.', 'Contact us', '/contact-us/', array( array( 'Desktop demo', '/demonstration/#demo-desktop' ), array( 'Cloud demo', '/demonstration/#demo-cloud' ) ), 'Prolab LIS' ),
+			'footer'  => array(
+				'logo'     => '/wp-content/uploads/2024/07/Yoctobe-Logo-white-2.svg',
+				'tagline'  => $fr ? 'Prolab LIS, produit édité par Yoctobe Ltd' : 'Prolab LIS, a product of Yoctobe Ltd',
+				'contacts' => array(
+					array( $fr ? 'E-mail' : 'Email', 'contact@prolablis.com', 'mailto:contact@prolablis.com' ),
+					array( 'Commercial', 'commercial@yoctobe.com', 'mailto:commercial@yoctobe.com' ),
+					array( $fr ? 'Support technique' : 'Technical support', '+44 7737340349', 'https://wa.me/447737340349' ),
+					array( 'Commercial', '+44 7456866375', 'https://wa.me/447456866375' ),
+				),
+				'cols'     => array(
+					array( $fr ? 'Fonctionnalités' : 'Features', $f, array(
+						array( $fr ? "Vue d'ensemble du SIL" : 'LIS overview', $f ),
+						array( $fr ? 'Dossier patient' : 'Patient record', $f . 'patients-laboratoire/' ),
+						array( $fr ? 'Prélèvements et tubes' : 'Samples and tubes', $f . 'prelevements-echantillons/' ),
+						array( $fr ? 'Interfaçage automates' : 'Analyser interfacing', $f . 'interfacage-automates/' ),
+						array( $fr ? 'Validation biologique' : 'Result validation', $f . 'validation-resultats/' ),
+						array( $fr ? 'Gestion des stocks' : 'Stock management', $f . 'gestion-stocks-laboratoire/' ),
+						array( $fr ? 'Portail patient et médecin' : 'Patient and doctor portal', $f . 'portail-patient-medecin/' ),
+						array( $fr ? 'Guide logiciel LIMS' : 'LIMS software guide', '/logiciel-gestion-laboratoire-analyses/' ),
+					) ),
+					array( $fr ? 'Ressources' : 'Resources', '', array(
+						array( $fr ? 'Démo Prolab LIS' : 'Prolab LIS demo', '/demonstration/' ),
+						array( 'Articles', '/articles/' ),
+						array( $fr ? 'À propos de Yoctobe' : 'About Yoctobe', '/a-propos/' ),
+						array( 'Contact', '/contact-us/' ),
+						array( $fr ? 'Conformité et audit' : 'Compliance and audit', $f . 'conformite-audit-laboratoire/' ),
+						array( $fr ? 'Sécurité des données' : 'Data security', $f . 'securite-acces-laboratoire/' ),
+					) ),
+					array( $fr ? 'Mentions légales' : 'Legal', '', array(
+						array( $fr ? 'Conditions générales' : 'Terms of Service', '/terms-of-service/' ),
+						array( $fr ? 'Politique de confidentialité' : 'Privacy Policy', '/privacy-policy/' ),
+						array( $fr ? 'Politique des cookies' : 'Cookie Policy', 'https://yoctobe.com/cookie-policy/' ),
+						array( $fr ? 'Politique de remboursement' : 'Refund Policy', '/politique-de-remboursement/' ),
+					) ),
+				),
+			) + $yoctobe,
+		) );
 	} elseif ( false !== strpos( $host, 'yoctobe.' ) ) {
-		$site['legacy'] = true;
-		$site['footer'] = $yoctobe;
+		$u    = '/wp-content/uploads/';
+		$site = array_merge( $site, array(
+			'logo'    => $u . '2026/12/yoctobe-wordmark-black-v2.svg',
+			'logo_wh' => array( 160, 20 ),
+			'over'    => true,
+			'legacy'  => true,
+			'mail'    => array( 'contact@yoctobe.com', $fr ? 'Disponibles 24h/24 et 7j/7' : 'We are online 24/7' ),
+			'cta'     => $fr ? array( 'Contact', '/fr/contactez-nous/' ) : array( 'Contact us', '/contact-us/' ),
+			'ask'     => $fr
+				? array( 'Parlons de votre projet', 'Logiciels de santé sur mesure, développement SaMD et intégration de données : demandez à être rappelé ou découvrez nos solutions.', 'Nous contacter', '/fr/contactez-nous/', array( array( 'Solutions', '/fr/solutions-fr/' ) ), 'Yoctobe' )
+				: array( "Let's Talk About Your Project", 'Custom healthcare software, SaMD development and data integration — request a callback or explore our solutions.', 'Contact us', '/contact-us/', array( array( 'Solutions', '/solutions/' ) ), 'Yoctobe' ),
+			'badges'  => array(
+				array( $u . '2025/03/UKCA.png', 'UKCA', '/brand/ukca-and-ce/' ),
+				array( $u . '2025/03/ISO-27001-1.png', 'ISO 27001', '/brand/iso-27001/' ),
+				array( $u . '2025/03/IEC-62304.png', 'IEC 62304', '/brand/iec-62304/' ),
+				array( $u . '2025/03/GDPR-1.png', 'GDPR', '/brand/gdpr/' ),
+				array( $u . '2025/08/aws_logo-removebg-preview-150x150.png', 'AWS Partner', '/automation/why-nhs-trusts-choose-yoctobe-for-samd-development/' ),
+				array( $u . '2025/03/logo-dtac-ready-150x150.webp', 'DTAC Ready', '' ),
+				array( $u . '2025/03/ISOpng-150x150.png', 'ISO', '' ),
+				array( $u . '2025/03/System_Design__1_-removebg-preview-150x150.png', 'NHS Digital Standards', '' ),
+			),
+			'footer'  => array(
+				'logo'     => $u . '2026/12/yoctobe-wordmark-white-v2.svg',
+				'contacts' => array(
+					array( $fr ? 'E-mail' : 'Email', 'contact@yoctobe.com', 'mailto:contact@yoctobe.com' ),
+					array( 'Commercial', 'commercial@yoctobe.com', 'mailto:commercial@yoctobe.com' ),
+					array( $fr ? 'Support technique' : 'Technical support', '+44 7737340349', 'https://wa.me/447737340349' ),
+					array( 'Commercial', '+44 7456866375', 'https://wa.me/447456866375' ),
+				),
+				'cols'     => array(
+					array( 'Solutions', $fr ? '/fr/solutions-fr/' : '/solutions/', array(
+						array( 'Custom Software Development Services', 'https://blackflow.co.uk/' ),
+						array( 'Healthcare Data Integration', '/solutions/healthcare-data-integration/' ),
+						array( 'Custom Healthcare Software Development', '/compliant-custom-healthcare-software-development/' ),
+						array( 'Medical ERP Software', '/solutions/medical-erp/' ),
+						array( 'SaMD Risk-Based Classification Tool', '/samd-risk-based-classification-tool/' ),
+					) ),
+					array( 'Resources', '', array(
+						array( 'Compliance, Security and Data Privacy', '/compliance-security-and-data-privacy/' ),
+						array( 'Disaster Recovery Services', '/disaster-recovery-services/' ),
+						array( 'Documentation', $fr ? '/fr/documentation-fr/' : '/docs/' ),
+						array( $fr ? 'À propos' : 'About us', $fr ? '/fr/a-propos/' : '/about-us/' ),
+						array( 'Blog', '/articles/' ),
+					) ),
+					array( 'Legal', '', array(
+						array( 'Terms of Service', '/terms-of-service/' ),
+						array( 'Privacy Policy', '/privacy-policy/' ),
+						array( 'Cookie Policy', '/cookie-policy/' ),
+						array( 'Refund Policy', '/refund-policy/' ),
+					) ),
+				),
+			) + $yoctobe,
+		) );
 	}
 
 	$accent = sanitize_hex_color( (string) get_theme_mod( 'ywp_accent', '' ) );
@@ -127,6 +228,18 @@ function ywp_preset_css() {
 	$css = '';
 	if ( $s['accent'] && '#42836a' !== strtolower( $s['accent'] ) ) {
 		$css .= ':root{--yw-ac:' . $s['accent'] . '}';
+	}
+	if ( ! empty( $s['post_font'] ) ) {
+		$css .= ':root{--yw-pfs:' . (float) $s['post_font'] . 'px}';
+	}
+	if ( ! empty( $s['head_weight'] ) ) {
+		$css .= ':root{--yw-hw:' . (int) $s['head_weight'] . '}';
+	}
+	if ( ! empty( $s['col'] ) ) {
+		$css .= ':root{--yw-colw:' . (int) $s['col'] . 'px}';
+	}
+	if ( isset( $s['logo_wh'] ) && 200 !== (int) $s['logo_wh'][0] ) {
+		$css .= '@media (min-width:1101px){.yw-brand img{width:' . (int) $s['logo_wh'][0] . 'px}}';
 	}
 	if ( $s['canvas'] && '#f5f5f5' !== strtolower( $s['canvas'] ) && sanitize_hex_color( $s['canvas'] ) ) {
 		$css .= 'html:not([data-theme=dark]){--yw-cv:' . $s['canvas'] . '}';
