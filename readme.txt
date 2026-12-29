@@ -1,0 +1,24 @@
+=== Yoctowp ===
+Contributors: yoctobe
+Requires at least: 6.1
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A light, elegant business theme: pages keep their own design, articles get a calm reading layout, light and dark mode, Polylang, built-in SEO and security, updates from GitHub.
+
+== Description ==
+
+See README.md.
+
+== Changelog ==
+
+= 0.1.0 =
+* First version.
+
+== Resources ==
+
+* Public Sans, Copyright 2015 The Public Sans Project Authors, SIL Open Font License 1.1 (assets/fonts/PublicSans-OFL.txt)
+* Social network icons from Simple Icons, CC0 1.0
