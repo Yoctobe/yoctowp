@@ -86,7 +86,7 @@ html:not([data-theme=dark]) .yw-menu>li>a{color:#333}
 .yw-lang,[class$=lang-switch]{margin:0;font-size:14px}
 .yw-menu>li[class*=header-contact]{margin:14px 0 0;border:0}.yw-menu>li[class*=header-contact]>a{width:100%;padding:14px 16px}
 .yw-nav-x{position:absolute;top:16px;right:16px}
-.yw-shade{position:fixed;inset:0;z-index:45;background:rgba(15,23,42,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.yw-shade.yw-open{opacity:1;visibility:visible}
+.yw-shade{position:fixed;inset:0;z-index:39;background:rgba(15,23,42,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.yw-shade.yw-open{opacity:1;visibility:visible}
 }
 @media (min-width:1101px){.yw-nav-x,.yw-shade{display:none}}
 /* ---------- main areas ---------- */
@@ -253,5 +253,6 @@ html[data-theme=dark] .yw-lost-n{color:var(--yw-panel)}
 .yw-totop.yw-on{opacity:1;visibility:visible}
 /* ---------- dark mode for pages that bring their own palette ---------- */
 html[data-theme=dark] [class*=-wrap][class^=ph-],html[data-theme=dark] .ph-wrap,html[data-theme=dark] .pl-wrap{--ph-primary:#63b294;--ph-secondary:#131b19;--ph-tertiary:#d6dee7;--ph-white:#182024;--pl-primary:#63b294;--pl-secondary:#131b19;--pl-tertiary:#d6dee7;--pl-white:#182024}
+html[data-theme=dark] .yoctobe-reviews :is(.yoctobe-reviews__score-card,.yoctobe-reviews__arrow,li){background-color:var(--yw-panel)!important}
 @media (prefers-reduced-motion:reduce){*,:after,:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.yw-hd,.yw-ask,.yw-ft,.yw-totop,.yw-cm,.yw-more{display:none!important}body{background:#fff;color:#000}}
