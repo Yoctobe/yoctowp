@@ -3,7 +3,7 @@ Contributors: yoctobe
 Requires at least: 6.1
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,11 @@ A light, elegant business theme: pages keep their own design, articles get a cal
 See README.md.
 
 == Changelog ==
+
+= 0.2.0 =
+* Finer header, menus, cards, footer and page transitions.
+* Works on a site without WooCommerce.
+* Login pauses after five wrong passwords.
 
 = 0.1.0 =
 * First version.

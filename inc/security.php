@@ -80,6 +80,31 @@ add_filter( 'wp_login_errors', function ( $e ) {
 	return $e;
 }, 50 );
 
+/* Five wrong passwords from one address in fifteen minutes, then a fifteen-minute pause for that address. */
+function ywp_login_key() {
+	// Behind Cloudflare every visitor arrives from Cloudflare's address, so its header tells them apart.
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	$cf = isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? (string) $_SERVER['HTTP_CF_CONNECTING_IP'] : '';
+	return 'ywp_try_' . md5( $ip . '|' . $cf );
+}
+add_filter( 'authenticate', function ( $user, $name ) {
+	if ( '' === (string) $name ) {
+		return $user;
+	}
+	return (int) get_transient( ywp_login_key() ) >= 5 ? new WP_Error( 'ywp_wait', '<strong>Error:</strong> Too many attempts. Try again in fifteen minutes.' ) : $user;
+}, 99, 2 );
+add_action( 'wp_login_failed', function () {
+	$key = ywp_login_key();
+	set_transient( $key, (int) get_transient( $key ) + 1, 15 * MINUTE_IN_SECONDS );
+} );
+add_action( 'wp_login', function () {
+	delete_transient( ywp_login_key() );
+} );
+add_filter( 'shake_error_codes', function ( $codes ) {
+	$codes[] = 'ywp_wait';
+	return $codes;
+} );
+
 /* XML-RPC: no pingbacks (used to flood other sites) and no password guessing in batches. Jetpack keeps working. */
 add_filter( 'xmlrpc_methods', function ( $m ) {
 	unset( $m['pingback.ping'], $m['pingback.extensions.getPingbacks'], $m['system.multicall'] );

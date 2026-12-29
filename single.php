@@ -10,6 +10,7 @@ $ywp_has_h1 = (bool) preg_match( '/<h1[\s>]/i', (string) $ywp_post->post_content
 $ywp_cats   = get_the_category();
 $ywp_mod    = get_the_modified_date( 'Y-m-d' ) !== get_the_date( 'Y-m-d' );
 ?>
+<div class="yw-progress" aria-hidden="true"></div>
 <main id="main" class="yw-mn yw-mn--prose">
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'yw-col' ); ?>>
 		<header>

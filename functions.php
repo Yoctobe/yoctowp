@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'YWP_VER', '0.1.0' );
+define( 'YWP_VER', '0.2.0' );
 
 require get_template_directory() . '/inc/lang.php';
 require get_template_directory() . '/inc/presets.php';
@@ -96,6 +96,8 @@ function ywp_icon( $name ) {
 		'close' => '<path d="m6 6 12 12M18 6 6 18"/>',
 		'up'    => '<path d="M12 19V5M6 11l6-6 6 6"/>',
 		'find'  => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+		'left'  => '<path d="m14.5 6-6 6 6 6"/>',
+		'right' => '<path d="m9.5 6 6 6-6 6"/>',
 	);
 	return isset( $d[ $name ] ) ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d[ $name ] . '</svg>' : '';
 }
@@ -225,5 +227,5 @@ function ywp_related( $p, $n = 3 ) {
 
 /* ---------- The one script: sticky header, menu on phones, colour mode, back to top ---------- */
 add_action( 'wp_footer', function () {
-	echo "<script>(function(d){var h=d.querySelector('.yw-hd'),n=d.getElementById('yw-nav'),s=d.querySelector('.yw-shade'),b=d.querySelector('.yw-burger'),t=d.querySelector('.yw-totop'),m=d.querySelector('.yw-mode');function st(){h.classList.toggle('yw-stuck',scrollY>8);t&&t.classList.toggle('yw-on',scrollY>700)}addEventListener('scroll',st,{passive:true});st();function nav(o){n.classList.toggle('yw-open',o);s.classList.toggle('yw-open',o);b.setAttribute('aria-expanded',o);d.documentElement.style.overflow=o?'hidden':'';(o?n.querySelector('button'):b).focus()}b.onclick=function(){nav(!n.classList.contains('yw-open'))};s.onclick=function(){nav(false)};n.querySelector('.yw-nav-x').onclick=function(){nav(false)};addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('yw-open'))nav(false)});if(m)m.onclick=function(){var k=d.documentElement.dataset.theme=='dark'?'light':'dark';ywpMode(k);try{localStorage.setItem('ywp-theme',k)}catch(e){}};if(t)t.onclick=function(){scrollTo({top:0,behavior:'smooth'})}})(document)</script>\n";
+	echo "<script>(function(d){var h=d.querySelector('.yw-hd'),n=d.getElementById('yw-nav'),s=d.querySelector('.yw-shade'),b=d.querySelector('.yw-burger'),t=d.querySelector('.yw-totop'),m=d.querySelector('.yw-mode');function st(){h.classList.toggle('yw-stuck',scrollY>8);t&&t.classList.toggle('yw-on',scrollY>700)}addEventListener('scroll',st,{passive:true});st();function nav(o){n.classList.toggle('yw-open',o);s.classList.toggle('yw-open',o);b.setAttribute('aria-expanded',o);d.documentElement.style.overflow=o?'hidden':'';(o?n.querySelector('button'):b).focus()}b.onclick=function(){nav(!n.classList.contains('yw-open'))};s.onclick=function(){nav(false)};n.querySelector('.yw-nav-x').onclick=function(){nav(false)};addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('yw-open'))nav(false)});if(m)m.onclick=function(){var k=d.documentElement.dataset.theme=='dark'?'light':'dark';ywpMode(k);try{localStorage.setItem('ywp-theme',k)}catch(e){}};if(t)t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};d.querySelectorAll('.yw-scroller').forEach(function(x){var u=x.querySelector('ul');x.querySelectorAll('button').forEach(function(q,i){q.onclick=function(){u.scrollBy({left:(i?1:-1)*u.clientWidth*.8,behavior:'smooth'})}})})})(document)</script>\n";
 }, 30 );

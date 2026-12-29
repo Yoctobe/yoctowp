@@ -4,7 +4,7 @@ Theme URI: https://yoctobe.com
 Author: Yoctobe
 Author URI: https://yoctobe.com
 Description: A light, elegant business theme for product sites. Full-width pages keep their own design untouched, articles get a calm reading layout, and everything else stays out of the way: one small inlined stylesheet, no jQuery, no frameworks, self-hosted Public Sans, light and dark mode, Polylang menus and language switcher, built-in SEO markup when no SEO plugin is active, security headers, and updates straight from GitHub.
-Version: 0.1.0
+Version: 0.2.0
 Update URI: https://github.com/yoctobe/yoctowp
 Requires at least: 6.1
 Requires PHP: 7.4
@@ -36,7 +36,7 @@ body{margin:0;background:var(--yw-bg);color:var(--yw-text);font:400 1rem/1.6 var
 .yw-hd-in{display:flex;align-items:center;gap:28px;height:100%}
 .yw-brand{flex:none;display:flex;align-items:center;color:var(--yw-head);font:800 1.35rem/1 var(--yw-sans);letter-spacing:-.02em}
 .yw-brand img,.yw-brand svg{display:block;width:200px;max-width:42vw;height:auto;max-height:54px}
-html[data-theme=dark] .yw-brand img.yw-mono{filter:brightness(0) invert(1)}
+html[data-theme=dark] .yw-brand img.yw-mono{filter:invert(1) hue-rotate(180deg) saturate(1.15)}
 .yw-nav{flex:1;min-width:0}
 .yw-menu,.yw-menu ul{list-style:none;margin:0;padding:0}
 .yw-menu{display:flex;align-items:center;gap:2px}
@@ -251,8 +251,71 @@ html[data-theme=dark] .yw-lost-n{color:var(--yw-panel)}
 @media (max-width:560px){.yw-ft-in{grid-template-columns:1fr}}
 .yw-totop{position:fixed;right:20px;bottom:86px;z-index:30;opacity:0;visibility:hidden;background:var(--yw-panel);border-color:var(--yw-rule);box-shadow:var(--yw-shadow);transition:opacity .2s,visibility .2s}
 .yw-totop.yw-on{opacity:1;visibility:visible}
+/* ---------- finish: motion, depth and small details ---------- */
+html{scroll-behavior:smooth}
+::selection{background:color-mix(in srgb,var(--yw-ac) 24%,transparent)}
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.2s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+.yw-hd-bar{background:transparent}
+.yw-hd-bar:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--yw-bg);transition:background-color .3s ease,box-shadow .3s ease,backdrop-filter .3s ease}
+.yw-hd.yw-stuck .yw-hd-bar{box-shadow:none}
+.yw-hd.yw-stuck .yw-hd-bar:before{background:color-mix(in srgb,var(--yw-bg) 80%,transparent);-webkit-backdrop-filter:saturate(1.7) blur(16px);backdrop-filter:saturate(1.7) blur(16px);box-shadow:0 1px 0 color-mix(in srgb,var(--yw-rule) 70%,transparent),0 10px 30px -12px rgba(15,23,42,.18)}
+.yw-hd--over:not(.yw-stuck) .yw-hd-bar:before{background:transparent}
+.yw-brand img,.yw-brand svg{transition:transform .3s cubic-bezier(.4,0,.2,1);transform-origin:left center}
+.yw-hd.yw-stuck .yw-brand img,.yw-hd.yw-stuck .yw-brand svg{transform:scale(.92)}
+.yw-brand:hover img{opacity:.86}
+.yw-menu>li:not([class*=header-contact])>a{background:linear-gradient(currentColor,currentColor) no-repeat 10px calc(100% - 3px)/0 2px;transition:color .2s,background-size .28s cubic-bezier(.4,0,.2,1)}
+.yw-menu>li:not([class*=header-contact])>a:hover,.yw-menu>li.current-menu-item:not([class*=header-contact])>a,.yw-menu>li.current-menu-ancestor>a,.yw-menu>li.current-page-ancestor>a{background-size:calc(100% - 20px) 2px}
+.yw-menu>.menu-item-has-children>a:after{transition:transform .25s}.yw-menu>.menu-item-has-children:hover>a:after,.yw-menu>.menu-item-has-children:focus-within>a:after{transform:translateY(1px) rotate(225deg)}
+.yw-menu .sub-menu{transform:translateY(8px) scale(.98);transform-origin:16px 0;transition:opacity .18s ease .06s,transform .22s cubic-bezier(.4,0,.2,1) .06s,visibility 0s linear .28s}
+.yw-menu li:hover>.sub-menu,.yw-menu li:focus-within>.sub-menu{transition-delay:0s}
+.yw-menu>li>.sub-menu:before{content:"";position:absolute;inset:-14px 0 auto;height:14px}
+.yw-menu .sub-menu a{transition:background-color .18s,color .18s,padding-left .18s}.yw-menu .sub-menu a:hover{padding-left:16px}
+.yw-menu>li[class*=header-contact]>a,.yw-cta{transition:filter .2s,transform .2s,box-shadow .25s}
+.yw-menu>li[class*=header-contact]>a:hover,.yw-cta:hover{box-shadow:0 8px 22px -6px color-mix(in srgb,var(--yw-ac) 55%,transparent)}
+.yw-menu>li[class*=header-contact]>a:active,.yw-cta:active,.yw-ib:active{transform:scale(.97)}
+.yw-ib{transition:background-color .2s,border-color .2s,transform .2s,color .2s}
+.yw-mode svg{transition:transform .45s cubic-bezier(.4,0,.2,1)}.yw-mode:hover svg{transform:rotate(24deg)}
+.yw-mail svg{transition:transform .3s}.yw-mail:hover svg{transform:translateY(-1px) scale(1.06)}
+.yw-progress{position:fixed;inset:0 0 auto;z-index:41;height:3px;background:var(--yw-ac);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;opacity:0}
+@supports (animation-timeline:scroll()){.yw-progress{opacity:1;animation:yw-grow linear both;animation-timeline:scroll(root)}}
+@keyframes yw-grow{to{transform:scaleX(1)}}
+.yw-ti{font-feature-settings:"ss01","cv11"}
+.yw-hero-img img{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.yw-card{transition:border-color .25s,box-shadow .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.yw-card:hover{transform:translateY(-4px)}
+.yw-card-img img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.yw-card-t{transition:color .2s}
+.yw-card-m{display:flex;align-items:center;gap:6px}.yw-card-m:after{content:"→";margin-left:auto;color:var(--yw-link);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.yw-card:hover .yw-card-m:after{opacity:1;transform:none}
+.yw-scroller{position:relative}
+.yw-scroller>.yw-cards--scroll{scrollbar-width:none;scroll-behavior:smooth}.yw-scroller>.yw-cards--scroll::-webkit-scrollbar{display:none}
+.yw-scroller>button{position:absolute;top:calc(50% - 30px);z-index:2;width:42px;height:42px;background:var(--yw-panel);border-color:var(--yw-rule);box-shadow:var(--yw-shadow);opacity:0;transition:opacity .2s,transform .2s,background-color .2s}
+.yw-scroller>.yw-prev{left:-14px}.yw-scroller>.yw-next{right:-14px}
+.yw-scroller:hover>button,.yw-scroller>button:focus-visible{opacity:1}.yw-scroller>button:hover{transform:scale(1.06)}
+@media (hover:none){.yw-scroller>button{display:none}}
+.yw-steps a b,.yw-tags a{transition:color .2s,border-color .2s}
+.yw-steps a:hover b{color:var(--yw-link)}
+.yw-ask{background:radial-gradient(900px 320px at 88% -30%,rgba(255,255,255,.16),transparent 62%),radial-gradient(700px 300px at 0 130%,rgba(0,0,0,.12),transparent 60%),var(--yw-ac)}
+.yw-ask .yw-cta{gap:8px;padding:13px 20px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.yw-ask .yw-cta:after{content:"→";transition:transform .25s}.yw-ask .yw-cta:hover:after{transform:translateX(3px)}
+.yw-ft li a,.yw-ft h2 a{background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0 1px;transition:color .2s,background-size .28s cubic-bezier(.4,0,.2,1)}
+.yw-ft li a:hover,.yw-ft h2 a:hover{background-size:100% 1px}
+.yw-ft-in{position:relative}.yw-ft-in:before{content:"";position:absolute;inset:0 var(--yw-gut) auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 20%,rgba(255,255,255,.14) 80%,transparent)}
+.yw-totop{transition:opacity .25s,visibility .25s,transform .25s,background-color .2s}.yw-totop:not(.yw-on){transform:translateY(8px)}.yw-totop:hover{transform:translateY(-2px)}
+.yw-field{transition:border-color .2s,box-shadow .2s}
+.yw-lost-n{background:linear-gradient(180deg,var(--yw-soft),transparent 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (max-width:1100px){
+.yw-menu>li:not([class*=header-contact])>a{background-image:none}
+.yw-menu .sub-menu{transform:none;transition:none}.yw-menu .sub-menu a:hover{padding-left:6px}
+.yw-nav{transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility .32s}
+.yw-nav.yw-open .yw-menu>li{animation:yw-in .4s cubic-bezier(.2,.8,.2,1) both}
+.yw-nav.yw-open .yw-menu>li:nth-child(2){animation-delay:.03s}.yw-nav.yw-open .yw-menu>li:nth-child(3){animation-delay:.06s}.yw-nav.yw-open .yw-menu>li:nth-child(4){animation-delay:.09s}.yw-nav.yw-open .yw-menu>li:nth-child(5){animation-delay:.12s}.yw-nav.yw-open .yw-menu>li:nth-child(n+6){animation-delay:.15s}
+.yw-shade{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+}
+@keyframes yw-in{from{opacity:0;transform:translateX(14px)}}
 /* ---------- dark mode for pages that bring their own palette ---------- */
 html[data-theme=dark] [class*=-wrap][class^=ph-],html[data-theme=dark] .ph-wrap,html[data-theme=dark] .pl-wrap{--ph-primary:#63b294;--ph-secondary:#131b19;--ph-tertiary:#d6dee7;--ph-white:#182024;--pl-primary:#63b294;--pl-secondary:#131b19;--pl-tertiary:#d6dee7;--pl-white:#182024}
 html[data-theme=dark] .yoctobe-reviews :is(.yoctobe-reviews__score-card,.yoctobe-reviews__arrow,li){background-color:var(--yw-panel)!important}
-@media (prefers-reduced-motion:reduce){*,:after,:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){*,:after,:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
 @media print{.yw-hd,.yw-ask,.yw-ft,.yw-totop,.yw-cm,.yw-more{display:none!important}body{background:#fff;color:#000}}

@@ -129,6 +129,9 @@ function ywp_blog_shortcode( $atts ) {
 		$out .= '<li>' . ywp_card( get_post(), $scroll ? 'compact' : 'full' ) . '</li>';
 	}
 	$out .= '</ul>';
+	if ( $scroll ) {
+		$out = '<div class="yw-scroller"><button class="yw-ib yw-prev" type="button" aria-label="' . esc_attr( ywp_t( 'Previous' ) ) . '">' . ywp_icon( 'left' ) . '</button>' . $out . '<button class="yw-ib yw-next" type="button" aria-label="' . esc_attr( ywp_t( 'Next' ) ) . '">' . ywp_icon( 'right' ) . '</button></div>';
+	}
 	wp_reset_postdata();
 	if ( 'no' === $a['hide_pagination'] && $q->max_num_pages > 1 ) {
 		$out .= ywp_pager( $q->max_num_pages, $paged );
@@ -143,6 +146,13 @@ add_action( 'init', function () {
 		}
 	}
 }, 999 );
+
+/* ---------- A site without a shop still answers the shop's questions ---------- */
+/* Site code written while WooCommerce was active asks "is this the shop?" on every page. Without the plugin the
+   answer is simply no. Only defined when WooCommerce is not there. */
+if ( ! class_exists( 'WooCommerce' ) ) {
+	require get_template_directory() . '/inc/no-shop.php';
+}
 
 /* ---------- Plugins stay off the pages that do not use them ---------- */
 function ywp_diet_groups() {
