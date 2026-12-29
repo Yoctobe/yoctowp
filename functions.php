@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'YWP_VER', '0.3.0' );
+define( 'YWP_VER', '0.4.0' );
 
 require get_template_directory() . '/inc/lang.php';
 require get_template_directory() . '/inc/presets.php';
@@ -91,7 +91,7 @@ function ywp_icon( $name ) {
 	$d = array(
 		'mail'  => '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="m3.5 7 8.5 6 8.5-6"/>',
 		'sun'   => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
-		'moon'  => '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>',
+		'moon'  => '<path d="M21.2 12.6A8.6 8.6 0 1 1 11.4 2.8a7.2 7.2 0 0 0 9.8 9.8z"/>',
 		'menu'  => '<path d="M4 7h16M4 12h16M4 17h16"/>',
 		'close' => '<path d="m6 6 12 12M18 6 6 18"/>',
 		'up'    => '<path d="M12 19V5M6 11l6-6 6 6"/>',

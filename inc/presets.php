@@ -166,10 +166,10 @@ function ywp_site() {
 				? array( 'Parlons de votre projet', 'Logiciels de santé sur mesure, développement SaMD et intégration de données : demandez à être rappelé ou découvrez nos solutions.', 'Nous contacter', '/fr/contactez-nous/', array( array( 'Solutions', '/fr/solutions-fr/' ) ), 'Yoctobe' )
 				: array( "Let's Talk About Your Project", 'Custom healthcare software, SaMD development and data integration — request a callback or explore our solutions.', 'Contact us', '/contact-us/', array( array( 'Solutions', '/solutions/' ) ), 'Yoctobe' ),
 			'badges'  => array(
-				array( $u . '2025/03/UKCA.png', 'UKCA', '/brand/ukca-and-ce/' ),
-				array( $u . '2025/03/ISO-27001-1.png', 'ISO 27001', '/brand/iso-27001/' ),
-				array( $u . '2025/03/IEC-62304.png', 'IEC 62304', '/brand/iec-62304/' ),
-				array( $u . '2025/03/GDPR-1.png', 'GDPR', '/brand/gdpr/' ),
+				array( $u . '2025/03/UKCA.png', 'UKCA', '' ),
+				array( $u . '2025/03/ISO-27001-1.png', 'ISO 27001', '' ),
+				array( $u . '2025/03/IEC-62304.png', 'IEC 62304', '' ),
+				array( $u . '2025/03/GDPR-1.png', 'GDPR', '' ),
 				array( $u . '2025/08/aws_logo-removebg-preview-150x150.png', 'AWS Partner', '/automation/why-nhs-trusts-choose-yoctobe-for-samd-development/' ),
 				array( $u . '2025/03/logo-dtac-ready-150x150.webp', 'DTAC Ready', '' ),
 				array( $u . '2025/03/ISOpng-150x150.png', 'ISO', '' ),
