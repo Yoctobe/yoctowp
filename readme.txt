@@ -3,7 +3,7 @@ Contributors: yoctobe
 Requires at least: 6.1
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,6 +14,10 @@ A light, elegant business theme: pages keep their own design, articles get a cal
 See README.md.
 
 == Changelog ==
+
+= 0.5.0 =
+* Documentation pages follow dark mode.
+* A site can have the theme it moved from removed.
 
 = 0.4.0 =
 * Lighter contact band, centred light and dark switch.

@@ -4,7 +4,7 @@ Theme URI: https://yoctobe.com
 Author: Yoctobe
 Author URI: https://yoctobe.com
 Description: A light, elegant business theme for product sites. Full-width pages keep their own design untouched, articles get a calm reading layout, and everything else stays out of the way: one small inlined stylesheet, no jQuery, no frameworks, self-hosted Public Sans, light and dark mode, Polylang menus and language switcher, built-in SEO markup when no SEO plugin is active, security headers, and updates straight from GitHub.
-Version: 0.4.0
+Version: 0.5.0
 Update URI: https://github.com/yoctobe/yoctowp
 Requires at least: 6.1
 Requires PHP: 7.4
@@ -337,6 +337,14 @@ body.admin-bar .yw-hd{top:32px}body.admin-bar .yw-progress{top:32px}@media (max-
 .yw-ask .yw-cta{background:var(--yw-ac);color:var(--yw-ac-ink)!important;box-shadow:none}
 .yw-ask .yw-cta--line{background:none;color:var(--yw-head)!important;box-shadow:inset 0 0 0 2px var(--yw-rule)}
 .yw-ask .yw-cta--line:hover{background:var(--yw-panel);box-shadow:inset 0 0 0 2px var(--yw-ac)}
+/* documentation pages (Yoctobe Knowledge Base) in dark mode */
+html[data-theme=dark] .ykb{--ykb-ink:#f1f5f9;--ykb-text:#c3ccd6;--ykb-muted:#94a3b8;--ykb-line:#27313a;--ykb-soft:#1a2227;--ykb-link:color-mix(in srgb,var(--ykb-accent,var(--yw-ac)) 50%,#fff);--ykb-tint:color-mix(in srgb,var(--ykb-accent,var(--yw-ac)) 20%,#151b1f)}
+html[data-theme=dark] :is(.ykb-search__field,.ykb-search__menu,.ykb-topic,.ykb-results,.ykb button.ykb-topic__more,.ykb.ykb-hub .ykb-hub__topics a,dialog.ykb-viewer,dialog.ykb-viewer button){background:var(--yw-panel);border-color:var(--yw-rule)}
+html[data-theme=dark] :is(.ykb-search__field input,dialog.ykb-viewer,dialog.ykb-viewer button){color:var(--yw-head)}
+html[data-theme=dark] dialog.ykb-viewer p{color:var(--yw-muted)}
+html[data-theme=dark] .ykb-code{background:#0b0f11;box-shadow:inset 0 0 0 1px var(--yw-rule)}
+html[data-theme=dark] .ykb :is(.ykb-topic,.ykb-results,.ykb-search__menu){box-shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.35)}
+html[data-theme=dark] .ykb-content :is(img,video){border-radius:10px}
 .yw-ft-tag{margin:-6px 0 14px;font-size:13px;opacity:.75}
 @media (max-width:1100px){
 .yw-menu>li:not([class*=header-contact])>a{background-image:none}

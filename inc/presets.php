@@ -27,6 +27,7 @@ function ywp_site() {
 		'cta'     => array(),
 		'ask'     => array(),
 		'badges'  => array(),
+		'drop'    => array(),
 		'footer'  => array(),
 	);
 	$yoctobe = array(
@@ -51,6 +52,7 @@ function ywp_site() {
 			'logo_wh' => array( 200, 53 ),
 			'over'   => true,
 			'legacy' => true,
+			'drop'   => array( 'woodmart' ),
 			'mail'   => array( 'contact@promedhis.com', $fr ? 'Disponibles 24h/24 et 7j/7' : 'We are online 24h/7' ),
 			'cta'    => $fr ? array( 'Contact', '/fr/contact/' ) : array( 'Contact us', '/contact-us/' ),
 			'ask'    => $fr
@@ -111,6 +113,7 @@ function ywp_site() {
 			'head_weight' => 600,
 			'over'    => true,
 			'legacy'  => true,
+			'drop'    => array( 'woodmart' ),
 			'mail'    => array( 'contact@prolablis.com', $fr ? 'Disponibles 24h/24 et 7j/7' : 'We are online 24h/7' ),
 			'cta'     => array( 'Contact', '/contact-us/' ),
 			'ask'     => $fr
@@ -160,6 +163,7 @@ function ywp_site() {
 			'logo_wh' => array( 160, 20 ),
 			'over'    => true,
 			'legacy'  => true,
+			'drop'    => array( 'woodmart' ),
 			'mail'    => array( 'contact@yoctobe.com', $fr ? 'Disponibles 24h/24 et 7j/7' : 'We are online 24/7' ),
 			'cta'     => $fr ? array( 'Contact', '/fr/contactez-nous/' ) : array( 'Contact us', '/contact-us/' ),
 			'ask'     => $fr
