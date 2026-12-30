@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'YWP_VER', '0.6.1' );
+define( 'YWP_VER', '0.7.0' );
 
 require get_template_directory() . '/inc/lang.php';
 require get_template_directory() . '/inc/presets.php';

@@ -1,7 +1,8 @@
 <?php
 /**
- * A second look for the theme, kept apart from the main stylesheet. It is shown to whoever opens a page with
- * ?look=next (never cached, never indexed), or to everyone once it is chosen in Appearance > Customise.
+ * A second look for the theme, kept apart from the main stylesheet. A site shows it when its settings say so or when
+ * it is chosen in Appearance > Customise. ?look=next and ?look=std show either one for a single visit (never
+ * cached, never indexed).
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -11,7 +12,14 @@ function ywp_look() {
 	if ( null === $look ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a display switch, nothing is saved.
 		$asked = isset( $_GET['look'] ) ? sanitize_key( wp_unslash( $_GET['look'] ) ) : '';
-		$look  = 'next' === $asked ? 'next' : ( 'std' === $asked ? '' : sanitize_key( (string) get_theme_mod( 'ywp_look', '' ) ) );
+		if ( 'next' === $asked || 'std' === $asked ) {
+			$look = 'next' === $asked ? 'next' : '';
+		} else {
+			// The choice made in Appearance > Customise, else the look this site is set up with.
+			$mod  = sanitize_key( (string) get_theme_mod( 'ywp_look', '' ) );
+			$site = ywp_site();
+			$look = '' !== $mod ? ( 'next' === $mod ? 'next' : '' ) : ( isset( $site['look'] ) && 'next' === $site['look'] ? 'next' : '' );
+		}
 	}
 	return $look;
 }
@@ -63,5 +71,5 @@ add_action( 'wp_footer', function () {
 
 add_action( 'customize_register', function ( $c ) {
 	$c->add_setting( 'ywp_look', array( 'default' => '', 'sanitize_callback' => 'sanitize_key' ) );
-	$c->add_control( 'ywp_look', array( 'label' => 'Look', 'section' => 'ywp', 'type' => 'select', 'choices' => array( '' => 'Standard', 'next' => 'Next' ) ) );
+	$c->add_control( 'ywp_look', array( 'label' => 'Look', 'section' => 'ywp', 'type' => 'select', 'choices' => array( '' => 'As set for this site', 'std' => 'Standard', 'next' => 'Next' ) ) );
 }, 20 );
