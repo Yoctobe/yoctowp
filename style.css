@@ -4,7 +4,7 @@ Theme URI: https://yoctobe.com
 Author: Yoctobe
 Author URI: https://yoctobe.com
 Description: A light, elegant business theme for product sites. Full-width pages keep their own design untouched, articles get a calm reading layout, and everything else stays out of the way: one small inlined stylesheet, no jQuery, no frameworks, self-hosted Public Sans, light and dark mode, Polylang menus and language switcher, built-in SEO markup when no SEO plugin is active, security headers, and updates straight from GitHub.
-Version: 0.7.3
+Version: 0.7.4
 Update URI: https://github.com/yoctobe/yoctowp
 Requires at least: 6.1
 Requires PHP: 7.4
@@ -345,6 +345,17 @@ html[data-theme=dark] .ph-wrap .yp-card.yp-card--on{background:color-mix(in srgb
 html[data-theme=dark] .ph-wrap .yp-card.yp-card--on :is(.yp-for,.yp-once){color:#d5dce6}
 html[data-theme=dark] .ph-wrap .yp-card.yp-card--on a.yp-btn.yp-btn{background:#fff;border-color:#fff;color:#25303f}
 html[data-theme=dark] .ph-wrap .yp-rec{background:#fff;color:#25303f}
+html[data-theme=dark] #yp{--ink:var(--yw-head);--mut:var(--yw-muted);--line:var(--yw-rule);--soft:var(--yw-soft);--card:var(--yw-panel);background:transparent}
+html[data-theme=dark] body .ph-wrap--pricing{background:transparent!important}
+html[data-theme=dark] #yp .hero{background:linear-gradient(180deg,var(--yw-soft),transparent)}
+html[data-theme=dark] #yp :is(a:not(.btn),.free,.ct a){color:#8fd0b5}
+html[data-theme=dark] #yp .btn.o{background:transparent;color:#a9dcc6;border-color:#4d8f77}
+html[data-theme=dark] #yp .btn.o:hover{background:var(--yw-soft);color:#fff}
+html[data-theme=dark] #yp .box{background:var(--yw-panel)}
+html[data-theme=dark] #yp .box.zero{background:var(--yw-soft)}
+html[data-theme=dark] #yp .calc :is(select,input){background-color:var(--yw-bg)!important;border-color:#3a4a44;color:var(--yw-head)}
+html[data-theme=dark] #yp .n{color:#4b5a55}
+html[data-theme=dark] #yp .frm iframe{border-radius:18px}
 /* documentation articles: menu, text and contents sit together in the middle of wide screens */
 @media (min-width:1200px){.ywp .ykb.ykb-article{max-width:calc(var(--yw-w) + 120px);margin-inline:auto}}
 /* documentation pages (Yoctobe Knowledge Base) in dark mode */
