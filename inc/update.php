@@ -96,6 +96,13 @@ function ywp_update_run() {
 		return;
 	}
 	$done = ( new WP_Automatic_Updater() )->update( 'theme', (object) $all->response[ $me ] );
+	if ( ! $done && ! ( defined( 'DISALLOW_FILE_MODS' ) && DISALLOW_FILE_MODS ) ) {
+		// Some hosts switch background updates off for everything. This theme's own update still goes through.
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		if ( 'direct' === get_filesystem_method() ) {
+			$done = ( new Theme_Upgrader( new Automatic_Upgrader_Skin() ) )->upgrade( $me );
+		}
+	}
 	WP_Upgrader::release_lock( 'ywp_update' );
 	$result = is_wp_error( $done ) ? $done->get_error_code() : ( $done ? 'updated' : 'failed' );
 	update_option( 'ywp_update_log', array( 'at' => time(), 'result' => $result, 'version' => $v ), false );
