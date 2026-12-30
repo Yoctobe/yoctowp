@@ -9,7 +9,8 @@
 .yw-next .yw-hd.yw-stuck .yw-hd-bar:before{background:color-mix(in srgb,var(--yw-bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.7) blur(18px);backdrop-filter:saturate(1.7) blur(18px);box-shadow:0 0 0 1px color-mix(in srgb,var(--yw-head) 10%,transparent),0 18px 40px -20px rgba(15,23,42,.35)}
 .yw-next .yw-hd.yw-stuck .yw-hd-bar:after{opacity:0}
 .yw-next .yw-hd-in{padding-inline:24px}
-.yw-next .yw-mn--prose,.yw-next .yw-mn--list{background:linear-gradient(var(--yw-cv),var(--yw-bg) 280px)}
+body.yw-next:not(.ywp-canvas){background:linear-gradient(var(--yw-cv),var(--yw-bg)) 0 0/100% 360px no-repeat var(--yw-bg)}
+body.yw-next:not(.ywp-canvas) .yw-hd{background:transparent}
 .yw-next.admin-bar .yw-hd.yw-stuck .yw-hd-bar{top:10px}
 @media (max-width:1100px){.yw-next{--yw-nr:20px}.yw-next .yw-hd{--yw-hd:66px;--yw-hd-s:58px}.yw-next .yw-hd-in{padding-inline:16px}}
 
@@ -28,3 +29,22 @@ body.yw-next .ph-wrap .ph-hero-screen{position:relative}
 body.yw-next .ph-wrap .ph-hero-screen:before{content:"";position:absolute;inset:8% 4% 14%;z-index:-1;border-radius:50%;background:color-mix(in srgb,var(--yw-ac) 28%,transparent);filter:blur(60px);opacity:.55;pointer-events:none}
 body.yw-next .ph-wrap .ph-hero-tags .ph-pill{background:color-mix(in srgb,var(--ph-white,#fff) 80%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 body.yw-next.ywp-over .ph-wrap .ph-hero-first .ph-hero-card{margin-top:12px}
+
+/* Heroes without a card of their own, and the theme's own page headers. */
+body.yw-next .ph-wrap .ph-hero-card--compact{padding:clamp(30px,4vw,46px) clamp(22px,4vw,52px)}
+body.yw-next .ph-wrap .ph-hero-card--compact .ph-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 10px;border-radius:999px;background:color-mix(in srgb,var(--yw-ac) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--yw-ac) 24%,transparent);letter-spacing:.1em}
+body.yw-next .ph-wrap .ph-hero-card--compact .ph-eyebrow:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--yw-ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--yw-ac) 22%,transparent)}
+body.yw-next .ph-wrap .ph-hero-card .ph-h1{letter-spacing:-.035em;text-wrap:balance}
+body.yw-next .ph-wrap .ph-hero-card .ph-h1 em{background:linear-gradient(100deg,var(--yw-ac) 20%,color-mix(in srgb,var(--yw-ac) 72%,#0b1220));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html[data-theme=dark] body.yw-next .ph-wrap .ph-hero-card .ph-h1 em{background-image:linear-gradient(100deg,color-mix(in srgb,var(--yw-ac) 62%,#fff),var(--yw-ac))}
+body.yw-next .ph-wrap section.hero>.in{position:relative;padding:clamp(30px,4vw,48px) clamp(24px,4vw,48px);border-radius:32px;background:radial-gradient(52% 90% at 96% 0,color-mix(in srgb,var(--yw-ac) 13%,transparent),transparent 70%),radial-gradient(40% 70% at 0 100%,color-mix(in srgb,var(--yw-ac) 7%,transparent),transparent 72%),var(--ph-white,var(--yw-panel));box-shadow:0 0 0 1px color-mix(in srgb,var(--yw-head) 9%,transparent),0 1px 2px rgba(15,23,42,.04),0 24px 48px -28px color-mix(in srgb,var(--yw-ac) 30%,transparent),0 48px 90px -60px rgba(15,23,42,.2)}
+body.yw-next .ph-wrap section.hero>.in:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--yw-head) 22%,transparent) 1px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(50% 95% at 92% 8%,#000,transparent 72%);mask-image:radial-gradient(50% 95% at 92% 8%,#000,transparent 72%);opacity:.5}
+body.yw-next .ph-wrap section.hero>.in>*{position:relative}
+body.yw-next .ph-wrap section.hero>.in h1{letter-spacing:-.035em;text-wrap:balance}
+body.yw-next .ph-wrap section.hero>.in>:last-child{margin-bottom:0}
+.yw-next .yw-ti,.yw-next .ykb-title,.yw-next .ph-legal-prose h1{letter-spacing:-.03em;text-wrap:balance}
+.yw-next .yw-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 10px;border-radius:999px;background:color-mix(in srgb,var(--yw-ac) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--yw-ac) 24%,transparent)}
+.yw-next .yw-eyebrow:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--yw-ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--yw-ac) 22%,transparent)}
+.yw-next .yw-eyebrow a{color:inherit}
+.yw-next .yw-hero-img img{border-radius:24px;box-shadow:0 0 0 1px color-mix(in srgb,var(--yw-head) 9%,transparent),0 30px 60px -34px rgba(15,23,42,.35)}
+.yw-next .yw-lead{text-wrap:pretty}
