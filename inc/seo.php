@@ -128,3 +128,49 @@ function ywp_crumbs() {
 	}
 	echo '</ol></nav>';
 }
+
+/**
+ * A video shown on a page or post. Its "ywp_video" field holds one line per video:
+ * YouTube id | title | upload date | duration (ISO 8601, e.g. PT47S) | one-sentence description.
+ * The theme prints the matching VideoObject so search engines can show the video with the page.
+ * This runs with or without an SEO plugin: none of them describes embedded videos by itself.
+ */
+add_action( 'init', function () {
+	foreach ( array( 'page', 'post' ) as $type ) {
+		register_post_meta( $type, 'ywp_video', array(
+			'type'              => 'string',
+			'single'            => true,
+			'default'           => '',
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'sanitize_textarea_field',
+			'auth_callback'     => function () {
+				return current_user_can( 'edit_posts' );
+			},
+		) );
+	}
+} );
+
+add_action( 'wp_head', function () {
+	if ( ! is_singular() ) {
+		return;
+	}
+	$lines = preg_split( '/\R/', (string) get_post_meta( get_queried_object_id(), 'ywp_video', true ) );
+	foreach ( array_filter( array_map( 'trim', $lines ) ) as $line ) {
+		$f = array_pad( array_map( 'trim', explode( '|', $line, 5 ) ), 5, '' );
+		if ( ! preg_match( '/^[\w-]{6,20}$/', $f[0] ) || '' === $f[1] || ! strtotime( $f[2] ) ) {
+			continue;
+		}
+		$video = array_filter( array(
+			'@context'     => 'https://schema.org',
+			'@type'        => 'VideoObject',
+			'name'         => $f[1],
+			'description'  => '' !== $f[4] ? $f[4] : $f[1],
+			'thumbnailUrl' => array( 'https://i.ytimg.com/vi/' . $f[0] . '/hqdefault.jpg' ),
+			'uploadDate'   => $f[2],
+			'duration'     => preg_match( '/^PT[\dHMS]+$/', $f[3] ) ? $f[3] : '',
+			'embedUrl'     => 'https://www.youtube-nocookie.com/embed/' . $f[0],
+			'publisher'    => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ), 'url' => home_url( '/' ) ),
+		) );
+		echo '<script type="application/ld+json">' . wp_json_encode( $video, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+	}
+}, 7 );
