@@ -4,7 +4,7 @@ Theme URI: https://yoctobe.com
 Author: Yoctobe
 Author URI: https://yoctobe.com
 Description: A light, elegant business theme for product sites. Full-width pages keep their own design untouched, articles get a calm reading layout, and everything else stays out of the way: one small inlined stylesheet, no jQuery, no frameworks, self-hosted Public Sans, light and dark mode, Polylang menus and language switcher, built-in SEO markup when no SEO plugin is active, security headers, and updates straight from GitHub.
-Version: 0.7.5
+Version: 0.7.6
 Update URI: https://github.com/yoctobe/yoctowp
 Requires at least: 6.1
 Requires PHP: 7.4
@@ -380,5 +380,25 @@ html[data-theme=dark] .ykb-content :is(img,video){border-radius:10px}
 /* ---------- dark mode for pages that bring their own palette ---------- */
 html[data-theme=dark] [class*=-wrap][class^=ph-],html[data-theme=dark] .ph-wrap,html[data-theme=dark] .pl-wrap{--ph-primary:#63b294;--ph-secondary:#131b19;--ph-tertiary:#d6dee7;--ph-white:#182024;--pl-primary:#63b294;--pl-secondary:#131b19;--pl-tertiary:#d6dee7;--pl-white:#182024}
 html[data-theme=dark] .yoctobe-reviews :is(.yoctobe-reviews__score-card,.yoctobe-reviews__arrow,li){background-color:var(--yw-panel)!important}
+/* Two things in the pages' own CSS do not survive the palette flip above.
+   1. Blocks built to invert the page. In light mode .ph-dark-block paints
+      var(--ph-tertiary), a dark slate, and writes in var(--ph-white). The flip
+      swaps both, so the block becomes a light island on a dark page: backwards.
+      In dark mode they are a raised dark surface instead, keeping the contrast
+      with the page that they were built for.
+   2. Figures, stat cards and tables inside articles carry their colours in style
+      attributes, which no variable can reach, so the four literals the article
+      builder writes are mapped by hand. Inline styles win on the cascade, so
+      these need !important; the bar colours (#1f8a5f, #2563a8, #5b6678) are
+      saturated and are deliberately left alone. */
+html[data-theme=dark] :is(.ph-dark-block,.pl-dark-block,.ph-footer-cta,.pl-footer-cta){background:var(--yw-soft);color:var(--yw-text);box-shadow:inset 0 0 0 1px var(--yw-rule)}
+html[data-theme=dark] :is(.ph-dark-block,.pl-dark-block) :is(h2,h3,.ph-h2,.ph-h3,.pl-h2,.pl-h3){color:var(--yw-head)}
+html[data-theme=dark] :is(.ph-dark-block,.pl-dark-block) :is(.ph-eyebrow,.pl-eyebrow){color:color-mix(in srgb,var(--yw-ac) 55%,#fff)}
+html[data-theme=dark] :is(.ph-dark-block,.pl-dark-block) :is(.ph-ico--wrap,.pl-ico--wrap){background:color-mix(in srgb,#fff 10%,transparent);color:var(--yw-head)}
+html[data-theme=dark] :is(.ph-tag,.pl-tag){background:color-mix(in srgb,var(--yw-ac) 34%,var(--yw-soft));color:var(--yw-head)}
+html[data-theme=dark] :is(.ph-wrap,.pl-wrap) :is([style*="background:#fff" i],[style*="background: #fff" i]){background:var(--yw-panel)!important}
+html[data-theme=dark] :is(.ph-wrap,.pl-wrap) [style*="#eef1f5" i]{background:var(--yw-soft)!important}
+html[data-theme=dark] :is(.ph-wrap,.pl-wrap) [style*="#d9dee5" i]{border-color:var(--yw-rule)!important}
+html[data-theme=dark] :is(.ph-wrap,.pl-wrap) :is([style*="color:#334155" i],[style*="color: #334155" i]){color:var(--yw-text)!important}
 @media (prefers-reduced-motion:reduce){*,:after,:before{transition:none!important;animation:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
 @media print{.yw-hd,.yw-ask,.yw-ft,.yw-totop,.yw-cm,.yw-more{display:none!important}body{background:#fff;color:#000}}
