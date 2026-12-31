@@ -1,5 +1,5 @@
 /* The shop. Colours: the site's accent (--yw-ac), its bright colour (--ys-hi) and one ink. */
-.yw-shop{--yw-w:1330px;--yw-gut:20px;--yw-hd-s:56px;--yw-text:#4d5b5a;--yw-head:#1f2b2a;--yw-muted:#5c6a69;--yw-rule:#e1e6e6;--yw-soft:#f1f4f4;--yw-cv:#f5f6f7;background:var(--yw-cv);--ys-sf:#fff;--ys-tile:#fff;--ys-line:#c9d1d0;--ys-ink:var(--yw-ac);--ys-ok:#1c6b45;--ys-bad:#a32c2c}
+.yw-shop{--yw-w:1330px;--yw-gut:20px;--yw-hd-s:56px;--yw-text:#4d5b5a;--yw-head:#1f2b2a;--yw-muted:#5c6a69;--yw-rule:#e1e6e6;--yw-soft:#f1f4f4;--yw-cv:#f5f6f7;background:var(--yw-cv);--ys-sf:#fff;--ys-tile:#fff;--ys-line:#c9d1d0;--ys-ink:var(--yw-ac);--ys-ok:#1c6b45;--ys-bad:#a32c2c;--ys-note:#e6edec;--ys-note-bad:#f9e4e2}
 .yw-shop .yw-mn--canvas{background:none}
 .yw-shop .yw-cv{padding-top:28px}
 .ys-main{padding:24px 0 clamp(48px,6vw,80px)}
@@ -115,7 +115,7 @@ ul.products:after,ul.products:before{content:none}
 .ys-rate{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}.ys-rate a{color:var(--ys-ink);text-decoration:underline}
 .ys-buy p.price{margin:0 0 16px;font-size:30px;line-height:1.1}
 .woocommerce-product-details__short-description{margin:0 0 20px;font-size:15.5px;line-height:1.55}.woocommerce-product-details__short-description ul{margin:0;padding-left:1.15em}.woocommerce-product-details__short-description li{margin:0 0 8px}.woocommerce-product-details__short-description strong{color:var(--yw-head)}
-.ys-buy .stock{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--ys-ok);font-size:15px;font-weight:600}.ys-buy .stock:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.ys-buy .stock.out-of-stock{color:var(--ys-bad)}
+.ys-buy .stock{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--ys-ok);font-size:15px;font-weight:600}.ys-buy .stock.out-of-stock{color:var(--ys-bad)}
 .ys-buy form.cart:not(.variations_form),.ys-buy .woocommerce-variation-add-to-cart{display:grid;grid-template-columns:72px 1fr 1fr;gap:10px}
 .quantity .qty{width:100%;height:50px;padding:0 6px 0 14px;border:1px solid var(--ys-line);border-radius:35px;background:var(--ys-sf);color:var(--yw-head);font-size:16px;font-weight:600;text-align:center}
 .yw-shop .ys-buy .single_add_to_cart_button,.ys-now{min-height:50px;padding-inline:10px;font-size:16px;white-space:nowrap}
@@ -144,8 +144,8 @@ ul.products:after,ul.products:before{content:none}
 
 /* messages */
 .woocommerce-notices-wrapper:empty{display:none}
-.yw-shop :is(.woocommerce-message,.woocommerce-info,.woocommerce-error,.wc-block-components-notice-banner){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 0 20px;padding:14px 18px;border:1px solid var(--yw-rule);border-left:4px solid var(--ys-ink);border-radius:12px;background:var(--ys-sf);color:var(--yw-head);font-size:15px;list-style:none}
-.yw-shop :is(.woocommerce-error,.wc-block-components-notice-banner.is-error){border-left-color:var(--ys-bad)}.wc-block-components-notice-banner>svg{display:none}.wc-block-components-notice-banner__content{display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.yw-shop :is(.woocommerce-message,.woocommerce-info,.woocommerce-error,.wc-block-components-notice-banner){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:0 0 20px;padding:14px 18px;border:0;border-radius:10px;background:var(--ys-note);color:var(--yw-head);font-size:15px;list-style:none}
+.yw-shop :is(.woocommerce-error,.wc-block-components-notice-banner.is-error){background:var(--ys-note-bad)}.wc-block-components-notice-banner>svg{display:none}.wc-block-components-notice-banner__content{display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
 .yw-shop :is(.woocommerce-message,.woocommerce-info) a:not(.button){color:var(--ys-ink);text-decoration:underline}
 
 /* basket, checkout, account */
@@ -176,7 +176,7 @@ form.checkout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:22px;al
 .yw-shop .form-row :is(input,select,textarea):focus{outline:0;border-color:var(--ys-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--yw-ac) 20%,transparent)}.yw-shop .woocommerce-invalid input{border-color:var(--ys-bad)}.checkout-inline-error-message{margin:6px 0 0;color:var(--ys-bad);font-size:14px}
 .wc_payment_methods{margin:18px 0 0!important;padding:0!important;list-style:none}.wc_payment_method{margin:0 0 10px!important;padding:14px 16px;border:1.5px solid var(--ys-ink);border-radius:12px}.wc_payment_method label{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--yw-head);font-weight:700}.wc_payment_method:only-child>input{display:none}.payment_box{margin-top:6px;font-size:14.5px}.payment_box p{margin:0}.wc_payment_method label img{height:24px;width:auto}
 .woocommerce-terms-and-conditions-wrapper{font-size:13.5px}.woocommerce-privacy-policy-text p{margin:12px 0}
-.woocommerce-form-coupon-toggle .woocommerce-info{border-left-width:1px}.yw-shop .checkout_coupon{margin:0 0 20px;padding:20px;border-radius:16px;background:var(--ys-sf)}
+.yw-shop .checkout_coupon{margin:0 0 20px;padding:20px;border-radius:16px;background:var(--ys-sf)}
 .woocommerce-order-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 24px!important;padding:0!important;list-style:none}.woocommerce-order-overview strong{display:block;color:var(--yw-head)}
 .woocommerce-thankyou-order-received{color:var(--yw-head);font-size:20px;font-weight:700}
 .woocommerce-account .woocommerce:has(.woocommerce-MyAccount-navigation){display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start}.woocommerce-MyAccount-navigation ul{margin:0!important;padding:8px!important;border-radius:16px;background:var(--ys-sf);list-style:none}.woocommerce-MyAccount-navigation li{margin:0!important}.yw-shop .woocommerce-MyAccount-navigation a{display:block;padding:11px 14px;border-radius:10px;color:var(--yw-head);font-weight:600;text-decoration:none}.woocommerce-MyAccount-navigation .is-active a{background:var(--yw-soft)}
