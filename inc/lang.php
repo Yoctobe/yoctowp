@@ -32,6 +32,7 @@ function ywp_t( $s ) {
 		'%d min read'           => '%d min de lecture',
 		'Previous'              => 'Précédent',
 		'Next'                  => 'Suivant',
+		'Featured'              => 'À la une',
 		'Keep reading'          => 'À lire aussi',
 		'Read the article'      => "Lire l'article",
 		'Search'                => 'Rechercher',
