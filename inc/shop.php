@@ -51,6 +51,14 @@ add_action( 'wp_head', function () {
 	echo '<style id="ywp-shop">' . trim( $css ) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own file.
 }, 5 );
 
+/* Until a visitor accepts cookies the TikTok and Google scripts are held back, but their plugins still call them. These
+   empty stand-ins answer those calls; the real scripts replace them after consent. */
+add_action( 'wp_head', function () {
+	if ( ywp_shop() ) {
+		echo '<script>window._googlesitekit=window._googlesitekit||{};if(!window.ttq){window.ttq=[];ttq.instance=function(){return ttq};ttq.track=ttq.identify=ttq.page=function(){}}</script>' . "\n";
+	}
+}, 0 );
+
 /** Scripts and styles this page can do without. */
 function ywp_shop_diet() {
 	if ( is_admin() || ! ywp_shop() || is_customize_preview() ) {
