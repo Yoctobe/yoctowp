@@ -239,3 +239,5 @@ form.checkout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:22px;al
 .ys-find .ys-all{position:static;display:block;width:100%;height:auto;margin:10px 0 0;padding:12px;border-radius:35px;background:var(--yw-ac);color:#fff;font:700 15px/1.2 var(--yw-sans)}
 @media (max-width:600px){.ys-hits{left:-4px;right:-4px;max-height:62dvh;padding:12px}.ys-hits .ys-hit{gap:10px;padding:7px 6px}.ys-hp del{display:none}}
 @media (prefers-reduced-motion:reduce){.ys-quick,.ys-hits,.ys-load>div{animation:none}}
+/* Prices line up across a row, whether a product has colours or not. */
+.ys-name{flex:none;min-height:2.7em}.ys-card .price{flex:1}
