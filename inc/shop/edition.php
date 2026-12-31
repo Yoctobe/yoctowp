@@ -38,4 +38,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require __DIR__ . '/../shop.php';
 	require __DIR__ . '/../shop-more.php';
 	require __DIR__ . '/email.php';
+	require __DIR__ . '/checkout.php';
 }
