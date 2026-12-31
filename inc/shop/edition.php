@@ -37,4 +37,5 @@ add_filter( 'ywp_update_package_url', function () {
 if ( class_exists( 'WooCommerce' ) ) {
 	require __DIR__ . '/../shop.php';
 	require __DIR__ . '/../shop-more.php';
+	require __DIR__ . '/email.php';
 }
