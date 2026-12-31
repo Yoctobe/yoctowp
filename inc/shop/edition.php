@@ -34,6 +34,8 @@ add_filter( 'ywp_update_package_url', function () {
 	return 'https://github.com/' . YWP_REPO . '/archive/refs/heads/' . YWP_BRANCH . '.zip';
 } );
 
+require __DIR__ . '/guard.php';
+
 if ( class_exists( 'WooCommerce' ) ) {
 	require __DIR__ . '/../shop.php';
 	require __DIR__ . '/../shop-more.php';
