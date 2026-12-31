@@ -346,22 +346,27 @@ add_filter( 'ywp_description', function ( $t ) {
 	return get_bloginfo( 'name' ) . ', ' . woocommerce_page_title( false ) . ': ' . implode( '; ', array_map( 'html_entity_decode', $names ) ) . '.';
 } );
 
-/* The description written for a list in the site settings, else the one above, where the SEO plugin has none. */
-function ywp_shop_about( $t ) {
-	if ( $t || ! ywp_shop() || ! ( is_shop() || is_product_taxonomy() ) || is_paged() ) {
-		return $t;
-	}
-	$shop = ywp_shop();
-	$path = trailingslashit( '/' . ltrim( (string) $GLOBALS['wp']->request, '/' ) );
-	return isset( $shop['about'][ $path ] ) ? $shop['about'][ $path ] : (string) apply_filters( 'ywp_description', '' );
-}
-add_filter( 'ywp_description', function ( $t ) {
+/** What the site settings say about this page for search engines: 0 the title, 1 the description. */
+function ywp_shop_about( $n ) {
 	$shop = ywp_shop();
 	$path = trailingslashit( '/' . ltrim( isset( $GLOBALS['wp']->request ) ? (string) $GLOBALS['wp']->request : '', '/' ) );
-	return $t || empty( $shop['about'][ $path ] ) ? $t : $shop['about'][ $path ];
+	return is_paged() || is_404() || empty( $shop['about'][ $path ][ $n ] ) ? '' : $shop['about'][ $path ][ $n ];
+}
+add_filter( 'ywp_description', function ( $t ) {
+	return $t ? $t : ywp_shop_about( 1 );
 }, 5 );
-add_filter( 'wpseo_metadesc', 'ywp_shop_about', 20 );
-add_filter( 'wpseo_opengraph_desc', 'ywp_shop_about', 20 );
+foreach ( array( 'wpseo_metadesc', 'wpseo_opengraph_desc' ) as $ywp_hook ) {
+	add_filter( $ywp_hook, function ( $t ) {
+		return ! $t && ywp_shop() ? (string) apply_filters( 'ywp_description', '' ) : $t;
+	}, 20 );
+}
+/* A title that somebody wrote stays; the automatic ones ("Accessories Archives - Name") give way. */
+foreach ( array( 'wpseo_title', 'wpseo_opengraph_title' ) as $ywp_hook ) {
+	add_filter( $ywp_hook, function ( $t ) {
+		return ywp_shop_about( 0 ) && ( is_shop() || is_home() || false !== strpos( (string) $t, 'Archives' ) ) ? ywp_shop_about( 0 ) : $t;
+	}, 20 );
+}
+unset( $ywp_hook );
 
 /** Delivery and returns on every offer, so that the product can be shown with both in Google. */
 add_filter( 'woocommerce_structured_data_product', function ( $data ) {
