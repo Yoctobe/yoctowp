@@ -20,7 +20,9 @@ b.classList.remove('ys-wait');
 if(!j||j.error){location.href=j&&j.product_url||b.href;return}
 count(+(one('.ys-n').dataset.n||0)+1);toast(name);
 if($)$(d.body).trigger('added_to_cart',[j.fragments,j.cart_hash,$(b)]);
-else d.body.dispatchEvent(new CustomEvent('wc-blocks_added_to_cart',{bubbles:true}));
+else{d.body.dispatchEvent(new CustomEvent('wc-blocks_added_to_cart',{bubbles:true}));
+var G=window._googlesitekit,W=G&&G.wcdata,P=W&&(W.products||[]).filter(function(x){return x.id==b.dataset.product_id})[0];
+if(P&&G.gtagEvent&&(W.eventsToTrack||[]).indexOf('add_to_cart')>-1)G.gtagEvent('add_to_cart',{currency:W.currency,value:P.price/100,items:[{item_id:P.id,item_name:P.name,price:P.price/100}]})}
 fetch(S.api,{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(k){count(k.items_count||0)}).catch(function(){})
 }).catch(function(){location.href=b.href})});
 var g=one('.ys-gal');

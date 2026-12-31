@@ -68,6 +68,40 @@ function ywp_shop_diet() {
 			wp_dequeue_script( $h );
 		}
 	}
+	if ( ! $own ) {
+		// Advertising plugins read the email field with these; there is none outside the account and the checkout.
+		foreach ( array( 'tt4b_ajax_script', 'tt4b_libphonenumber', 'tt4b_uuidv4' ) as $h ) {
+			wp_dequeue_script( $h );
+		}
+	}
+	wp_dequeue_script( 'thickbox' );
+	wp_dequeue_style( 'thickbox' );
+	if ( ! is_admin_bar_showing() ) {
+		wp_dequeue_style( 'dashicons' );
+	}
+	// Pages that only list things have no form to protect or to follow.
+	if ( is_front_page() || is_home() || is_archive() || is_search() ) {
+		foreach ( array( 'wpascript', 'mc4wp-forms-api', 'googlesitekit-events-provider-mailchimp' ) as $h ) {
+			wp_dequeue_script( $h );
+		}
+		wp_dequeue_style( 'wpa-css' );
+	}
+	// A script that counts sales brings WooCommerce's own scripts back as its requirements. They are not needed for that.
+	if ( ! $own ) {
+		$drop = array( 'woocommerce', 'wc-add-to-cart', 'wc-jquery-blockui', 'jquery-blockui', 'wc-js-cookie', 'js-cookie', 'wc-cart-fragments' );
+		$reg  = wp_scripts()->registered;
+		foreach ( wp_scripts()->queue as $h ) {
+			if ( isset( $reg[ $h ] ) && 'wc-add-to-cart-variation' !== $h ) {
+				$reg[ $h ]->deps = array_values( array_diff( $reg[ $h ]->deps, $drop ) );
+			}
+		}
+		// jQuery is only used by what comes at the end of the page, so it waits there too.
+		if ( isset( $reg['jquery'], $reg['jquery-core'] ) && ! is_admin_bar_showing() ) {
+			$reg['jquery']->deps = array( 'jquery-core' );
+			wp_script_add_data( 'jquery', 'group', 1 );
+			wp_script_add_data( 'jquery-core', 'group', 1 );
+		}
+	}
 	// Payment plugins add their scripts to every page; they belong to the pages where people pay.
 	if ( ! is_cart() && ! is_checkout() && ! is_wc_endpoint_url( 'add-payment-method' ) ) {
 		foreach ( array( wp_scripts(), wp_styles() ) as $deps ) {
@@ -83,6 +117,11 @@ function ywp_shop_diet() {
 add_action( 'wp_enqueue_scripts', 'ywp_shop_diet', 10000 );
 add_action( 'wp_footer', 'ywp_shop_diet', 2 );
 add_action( 'wp_footer', 'ywp_shop_diet', 19 );
+
+/* Pictures wait for the visitor by themselves (loading="lazy"); a second, scripted way of waiting only delays them. */
+add_filter( 'wp_smush_should_skip_lazy_load', function ( $skip ) {
+	return $skip || (bool) ywp_shop();
+} );
 
 /* The header has its own basket, so a second one added to the menu by a plugin is left out. */
 add_filter( 'wp_nav_menu_items', function ( $html ) {

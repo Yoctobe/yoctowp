@@ -151,17 +151,18 @@ add_action( 'wp_loaded', function () {
 
 /** The menu of a place for the language being shown, even before Polylang has been told about this theme. */
 function ywp_menu_id( $loc ) {
+	// A menu named in the settings of the site comes first: another theme may have left its own choice for this place.
+	$site = ywp_site();
+	$own  = 'main-menu' !== $loc || empty( $site['menu'] ) ? false : wp_get_nav_menu_object( $site['menu'] );
+	if ( $own ) {
+		return (int) $own->term_id;
+	}
 	$locs = get_nav_menu_locations();
 	if ( ! empty( $locs[ $loc ] ) && wp_get_nav_menu_object( $locs[ $loc ] ) ) {
 		return (int) $locs[ $loc ];
 	}
 	if ( 'main-menu' !== $loc ) {
 		return 0;
-	}
-	$site = ywp_site();
-	$own  = empty( $site['menu'] ) ? false : wp_get_nav_menu_object( $site['menu'] );
-	if ( $own ) {
-		return (int) $own->term_id;
 	}
 	$lang = ywp_lang();
 	$best = 0;

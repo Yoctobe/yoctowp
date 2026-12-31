@@ -222,7 +222,7 @@ function ywp_site() {
 		$hdmi = $cat . 'electronics/gaming/4k-8k-hdmi-cables-ultra-high-speed-2-1-gaming-apple-tv/';
 		$site = array_merge( $site, array(
 			'accent'  => '#314443',
-			'logo'    => '/wp-content/uploads/2025/01/Screenshot_2025-08-26_at_23.50.57-removebg-preview-400x60.png',
+			'logo'    => '/wp-content/uploads/2025/08/Screenshot_2025-08-26_at_23.48.49-removebg-preview-400x60.png',
 			'logo_wh' => array( 170, 26 ),
 			'mono'    => false,
 			'menu'    => 'menu-marketplace-2',
@@ -243,7 +243,7 @@ function ywp_site() {
 			'footer'  => array(
 				'about'  => 'Everyday electronics at a fair price, posted free from UK stock.',
 				'mail'   => 'contact@mintgear.co.uk',
-				'social' => array(),
+				'social' => array( 'youtube' => 'https://www.youtube.com/@mintgearuk', 'tiktok' => 'https://www.tiktok.com/@mintgearuk' ),
 				'cols'   => array(
 					array( 'Shop', '/shop/', array(
 						array( 'HDMI cables', $hdmi ),
