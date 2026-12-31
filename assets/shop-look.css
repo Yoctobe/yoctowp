@@ -82,6 +82,7 @@ html[data-theme=dark] .yw-shop .ys-find input[type=search]{background:#0c1312;bo
 html[data-theme=dark] .yw-shop .mg-hero,html[data-theme=dark] .yw-shop .mg-about{background:#263836}
 html[data-theme=dark] .yw-shop .ys-ask{background:#263634;color:#fff}html[data-theme=dark] .yw-shop .ys-ask:hover{background:var(--ys-hi);color:var(--ys-hi-ink)}
 html[data-theme=dark] .yw-shop :is(.ys-say input:not([type=submit]):not([type=radio]):not([type=checkbox]),.ys-say textarea,.input-text,.qty,.yw-prose input:not([type=submit]):not([type=checkbox]):not([type=radio]),.yw-prose textarea){background-color:#0f1817;color:var(--yw-head)}
+html[data-theme=dark] .yw-shop :is(.ys-dot:before,.ys-opts i){box-shadow:inset 0 0 0 1px rgba(255,255,255,.42)}
 html[data-theme=dark] .yw-shop .star-rating{color:var(--ys-hi)}
 html[data-theme=dark] .yw-shop .yw-hd,html[data-theme=dark] .yw-shop .ys-ft{border-block:0 solid}html[data-theme=dark] .yw-shop .ys-ft{box-shadow:0 -1px 0 var(--yw-rule)}
 html[data-theme=dark] .yw-shop :is(.ys-quick,.ys-toast,.ys-hits){box-shadow:0 0 0 1px #324542,0 40px 80px -20px #000}
