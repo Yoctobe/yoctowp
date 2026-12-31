@@ -14,7 +14,7 @@ html[data-theme=dark] .yw-shop{--yw-bg:#0e1514;--yw-cv:#0d1413;--yw-panel:#16212
 .yw-shop .yw-hd,.ys-hd--pay{background:none}
 .ys-hd:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(760px 220px at 82% -70%,rgba(255,255,255,.13),transparent 70%),var(--ys-top);transition:background-color .25s,box-shadow .25s}
 .ys-hd{z-index:40}.ys-hd--pay{position:relative}
-.ys-hd.yw-stuck:before{background:color-mix(in srgb,var(--ys-top) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 14px 34px -18px rgba(10,18,17,.6)}
+.ys-hd.yw-stuck:before{background:color-mix(in srgb,var(--ys-top) 93%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 14px 34px -18px rgba(10,18,17,.6)}
 .ys-find input[type=search]{box-shadow:0 1px 2px rgba(0,0,0,.14) inset,0 10px 24px -16px rgba(0,0,0,.55);transition:box-shadow .2s}
 .ys-find input[type=search]:focus{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--ys-hi) 75%,transparent),0 14px 30px -14px rgba(0,0,0,.6)}
 .ys-ask{box-shadow:0 10px 22px -14px rgba(0,0,0,.6);transition:background-color .2s,transform .2s}.ys-ask:active,.yw-shop .button:active,.ys-btn:active,.ys-now:active{transform:scale(.98)}
