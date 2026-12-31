@@ -16,6 +16,7 @@ require get_template_directory() . '/inc/cleanup.php';
 require get_template_directory() . '/inc/look.php';
 if ( class_exists( 'WooCommerce' ) ) {
 	require get_template_directory() . '/inc/shop.php';
+	require get_template_directory() . '/inc/shop-more.php';
 }
 
 add_action( 'after_setup_theme', function () {
@@ -101,6 +102,7 @@ function ywp_icon( $name ) {
 		'close' => '<path d="m6 6 12 12M18 6 6 18"/>',
 		'up'    => '<path d="M12 19V5M6 11l6-6 6 6"/>',
 		'find'  => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+		'eye'   => '<path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
 		'left'  => '<path d="m14.5 6-6 6 6 6"/>',
 		'right' => '<path d="m9.5 6 6 6-6 6"/>',
 		'phone' => '<path d="M6.6 3.5h2.7l1.6 4.2-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2 4.2 1.6v2.7a2.1 2.1 0 0 1-2.3 2.1A16.4 16.4 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/>',

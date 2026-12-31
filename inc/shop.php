@@ -404,19 +404,27 @@ add_filter( 'woocommerce_structured_data_product', function ( $data ) {
 	return $data;
 }, 20 );
 
-/* ---------- The one script: add to basket without leaving the page, number in the header, colour buttons ---------- */
-add_action( 'wp_footer', function () {
+/* ---------- The one script: basket without leaving the page, colours, quick view, search ---------- */
+add_action( 'wp_enqueue_scripts', function () {
 	if ( ! ywp_shop() ) {
 		return;
 	}
-	$js = (string) file_get_contents( get_template_directory() . '/assets/shop.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-	$js = preg_replace( array( '#^\s*//.*$#m', '/\s*\n\s*/' ), array( '', '' ), $js );
-	$cfg = array(
-		'add'  => WC_AJAX::get_endpoint( 'add_to_cart' ),
-		'cart' => wc_get_cart_url(),
-		'pay'  => wc_get_checkout_url(),
-		'api'  => rest_url( 'wc/store/v1/cart' ),
-		't'    => array( __( 'Added to basket', 'yoctowp' ), __( 'View basket', 'yoctowp' ), __( 'Checkout', 'yoctowp' ), __( 'Close', 'yoctowp' ) ),
-	);
-	echo '<script>var ywpShop=' . wp_json_encode( $cfg ) . ';' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own file.
-}, 31 );
+	$file = get_template_directory() . '/assets/shop.js';
+	wp_enqueue_script( 'ywp-shop', get_template_directory_uri() . '/assets/shop.js', array(), YWP_VER . '.' . (int) filemtime( $file ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+	$v = (int) get_option( 'ywp_shop_v', 1 );
+	wp_add_inline_script( 'ywp-shop', 'var ywpShop=' . wp_json_encode( array(
+		'add'   => WC_AJAX::get_endpoint( 'add_to_cart' ),
+		'cart'  => wc_get_cart_url(),
+		'pay'   => wc_get_checkout_url(),
+		'api'   => rest_url( 'wc/store/v1/cart' ),
+		'find'  => add_query_arg( 'v', $v, rest_url( 'yoctowp/v1/shop-find' ) ),
+		'quick' => rest_url( 'yoctowp/v1/shop-quick/' ),
+		'v'     => $v,
+		'hues'  => ywp_shop_hues(),
+		't'     => array(
+			__( 'Added to basket', 'yoctowp' ), __( 'View basket', 'yoctowp' ), __( 'Checkout', 'yoctowp' ), __( 'Close', 'yoctowp' ),
+			__( 'Add to basket', 'yoctowp' ), __( 'Choose an option first', 'yoctowp' ), __( 'Popular now', 'yoctowp' ), __( 'Categories', 'yoctowp' ),
+			__( 'Guides', 'yoctowp' ), __( 'Products', 'yoctowp' ), __( 'See all results', 'yoctowp' ), __( 'Nothing found for', 'yoctowp' ), __( 'Out of stock', 'yoctowp' ), __( 'Quick view', 'yoctowp' ),
+		),
+	) ) . ';', 'before' );
+}, 20 );
