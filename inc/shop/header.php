@@ -34,6 +34,9 @@ endif;
 		<?php if ( ! empty( $ywp_s['contact'] ) ) : ?>
 			<a class="ys-ask" href="<?php echo esc_url( ywp_url( $ywp_s['contact'][1] ) ); ?>"><?php echo esc_html( $ywp_s['contact'][0] ); ?></a>
 		<?php endif; ?>
+		<?php if ( get_theme_mod( 'ywp_modes', 1 ) ) : ?>
+			<button class="yw-ib yw-mode" type="button" aria-label="<?php echo esc_attr( ywp_t( 'Light or dark mode' ) ); ?>"><span class="yw-sun"><?php echo ywp_icon( 'moon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span class="yw-moon"><?php echo ywp_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></button>
+		<?php endif; ?>
 		<a class="ys-bag" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php echo ywp_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span class="yw-sr"><?php esc_html_e( 'Basket', 'yoctowp' ); ?></span><i class="ys-n" data-n="<?php echo (int) $ywp_n; ?>"><?php echo $ywp_n ? (int) $ywp_n : ''; ?></i></a>
 	</div>
 	<div class="ys-bar">

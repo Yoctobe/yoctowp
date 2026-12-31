@@ -42,13 +42,15 @@ add_action( 'wp_head', function () {
 		return;
 	}
 	$file = get_template_directory() . '/assets/shop.css';
-	$key  = 'ywp_shop_css_' . YWP_VER . '_' . (int) filemtime( $file );
+	$look = get_template_directory() . '/assets/shop-look.css';
+	$key  = 'ywp_shop_css_' . (int) filemtime( $file ) . '_' . (int) filemtime( $look );
 	$css  = get_transient( $key );
 	if ( false === $css ) {
-		$css = preg_replace( array( '#/\*.*?\*/#s', '/\s*([{};,>])\s*/', '/\s+/' ), array( '', '$1', ' ' ), (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$css = preg_replace( array( '#/\*.*?\*/#s', '/\s*([{};,>])\s*/', '/\s+/' ), array( '', '$1', ' ' ), file_get_contents( $file ) . file_get_contents( $look ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		set_transient( $key, $css, WEEK_IN_SECONDS );
 	}
-	echo '<style id="ywp-shop">' . trim( $css ) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own file.
+	$s = ywp_shop();
+	echo '<style id="ywp-shop">' . ( empty( $s['hi'] ) ? '' : ':root{--ys-hi:' . $s['hi'] . ';--ys-hi-ink:' . $s['hi_ink'] . '}' ) . trim( $css ) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- the theme's own file.
 }, 5 );
 
 /* Until a visitor accepts cookies the TikTok and Google scripts are held back, but their plugins still call them. These

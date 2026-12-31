@@ -21,7 +21,18 @@ With WooCommerce active and a `shop` part in the site's settings (`inc/presets.p
 - Add to basket without leaving the page, "Buy now", pictures that slide with a finger, colour buttons, stars chosen without a script.
 - Delivery and returns are added to the product data that Google reads.
 
-`inc/shop.php` holds the logic, `inc/shop/` the header and footer, `woocommerce/` the templates, `assets/shop.css` and `assets/shop.js` the look and the script. On a site without WooCommerce none of it is loaded.
+`inc/shop.php` holds the logic, `inc/shop/` the header, the footer and the updates, `woocommerce/` the templates, `assets/shop.css` and `assets/shop.js` the look and the script. On a site without WooCommerce none of it is loaded.
+
+### Two editions, one theme
+
+- `main` is Yoctowp, for company sites. It holds nothing of the shop.
+- `shop` is Yoctowp plus the shop. Sites on it install only what is on `shop`; sites on `main` never see it.
+
+To bring a Yoctowp release into the shop: open [main into shop](https://github.com/yoctobe/yoctowp/compare/shop...main), create the pull request and merge it. Merge in that direction only. The shops install the result within the hour.
+
+To release a change of the shop alone, raise `Shop build` in the header of `style.css`. Leave the `Version` line as it is: it belongs to Yoctowp.
+
+Settings of a shop live in `inc/shop/mintgear.php`, the layout in `assets/shop.css`, and shadows, movement and the dark theme in `assets/shop-look.css`.
 
 ## Settings
 

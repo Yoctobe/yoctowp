@@ -4,20 +4,17 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'YWP_VER', '0.8.0' );
+define( 'YWP_VER', '0.7.7' );
 
 require get_template_directory() . '/inc/lang.php';
 require get_template_directory() . '/inc/presets.php';
 require get_template_directory() . '/inc/compat.php';
 require get_template_directory() . '/inc/security.php';
 require get_template_directory() . '/inc/seo.php';
-require get_template_directory() . '/inc/update.php';
+require get_template_directory() . '/inc/shop/update.php';
 require get_template_directory() . '/inc/cleanup.php';
 require get_template_directory() . '/inc/look.php';
-if ( class_exists( 'WooCommerce' ) ) {
-	require get_template_directory() . '/inc/shop.php';
-	require get_template_directory() . '/inc/shop-more.php';
-}
+require get_template_directory() . '/inc/shop/edition.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -102,18 +99,10 @@ function ywp_icon( $name ) {
 		'close' => '<path d="m6 6 12 12M18 6 6 18"/>',
 		'up'    => '<path d="M12 19V5M6 11l6-6 6 6"/>',
 		'find'  => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
-		'eye'   => '<path d="M2.5 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
 		'left'  => '<path d="m14.5 6-6 6 6 6"/>',
 		'right' => '<path d="m9.5 6 6 6-6 6"/>',
-		'phone' => '<path d="M6.6 3.5h2.7l1.6 4.2-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2 4.2 1.6v2.7a2.1 2.1 0 0 1-2.3 2.1A16.4 16.4 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/>',
-		'bag'   => '<path d="M5.5 8h13l1 12.5h-15z"/><path d="M8.7 10.5V7a3.3 3.3 0 0 1 6.6 0v3.5"/>',
-		'user'  => '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-3.8 3.8-5.8 7.5-5.8s6.6 2 7.5 5.8"/>',
-		'home'  => '<path d="M4 11.2 12 4.5l8 6.7V20h-5.5v-5.5h-5V20H4z"/>',
-		'grid'  => '<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>',
-		'lock'  => '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.3 10.5V7.700a3.7 3.7 0 0 1 7.4 0v2.8"/>',
-		'van'   => '<path d="M2.5 6.5h11.500v10H2.500zM14 10h4l3.5 3.5v3H14z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
-		'back'  => '<path d="M8 5 4 9l4 4"/><path d="M4 9h10.500a5 5 0 0 1 0 10H9"/>',
 	);
+	$d += (array) apply_filters( 'ywp_icons', array() );
 	return isset( $d[ $name ] ) ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d[ $name ] . '</svg>' : '';
 }
 
