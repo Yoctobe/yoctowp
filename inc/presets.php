@@ -186,6 +186,7 @@ function ywp_site() {
 			'footer'  => array(
 				'logo'     => $u . '2026/12/yoctobe-wordmark-white-v2.svg',
 				'contacts' => array(
+					array( $fr ? 'Téléphone' : 'Phone', $fr ? '+44 151 453 9994' : '0151 453 9994', 'tel:+441514539994' ),
 					array( $fr ? 'E-mail' : 'Email', 'contact@yoctobe.com', 'mailto:contact@yoctobe.com' ),
 					array( 'Commercial', 'commercial@yoctobe.com', 'mailto:commercial@yoctobe.com' ),
 					array( $fr ? 'Support technique' : 'Technical support', '+44 7737340349', 'https://wa.me/447737340349' ),
