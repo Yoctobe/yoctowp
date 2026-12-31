@@ -4,6 +4,10 @@
  */
 defined( 'ABSPATH' ) || exit;
 $ywp_site = ywp_site();
+if ( ! empty( $ywp_site['shop'] ) && function_exists( 'ywp_shop' ) ) {
+	get_template_part( 'inc/shop/footer' );
+	return;
+}
 $ywp_f    = (array) $ywp_site['footer'];
 $ywp_icons = require get_template_directory() . '/inc/social-icons.php';
 

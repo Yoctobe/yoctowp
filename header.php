@@ -15,6 +15,12 @@ $ywp_site = ywp_site();
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="yw-skip" href="#main"><?php echo esc_html( ywp_t( 'Skip to content' ) ); ?></a>
+<?php
+if ( ! empty( $ywp_site['shop'] ) && function_exists( 'ywp_shop' ) ) {
+	get_template_part( 'inc/shop/header' );
+	return;
+}
+?>
 <header class="yw-hd<?php echo ywp_over() ? ' yw-hd--over' : ''; ?>">
 	<div class="yw-hd-bar">
 		<div class="yw-in yw-hd-in">

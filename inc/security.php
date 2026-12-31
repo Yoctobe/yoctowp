@@ -19,7 +19,7 @@ add_action( 'send_headers', function () {
 	}
 	header( 'X-Content-Type-Options: nosniff' );
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
-	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' );
+	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(' . ( class_exists( 'WooCommerce' ) ? 'self' : '' ) . '), usb=(), browsing-topics=()' );
 	// Only this site and its sister sites may show these pages inside a frame.
 	$frames = (array) apply_filters( 'ywp_frame_ancestors', array( 'https://yoctobe.com', 'https://*.yoctobe.com', 'https://promedhis.com', 'https://prolablis.com', 'https://blackflow.co.uk' ) );
 	header( "Content-Security-Policy: frame-ancestors 'self' " . implode( ' ', array_map( 'esc_url_raw', array_filter( $frames, function ( $f ) {

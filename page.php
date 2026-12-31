@@ -7,6 +7,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 the_post();
 $ywp_has_h1 = (bool) preg_match( '/<h1[\s>]/i', (string) get_post()->post_content );
+$ywp_own    = function_exists( 'ywp_shop' ) && ywp_shop() && ( is_cart() || is_checkout() || is_account_page() );
 
 if ( 'canvas' === ywp_layout() ) : ?>
 <main id="main" class="yw-mn yw-mn--canvas">
@@ -22,11 +23,15 @@ if ( 'canvas' === ywp_layout() ) : ?>
 <?php else : ?>
 <main id="main" class="yw-mn yw-mn--prose">
 	<article id="post-<?php the_ID(); ?>" <?php post_class( 'yw-col yw-col--narrow' ); ?>>
-		<?php ywp_crumbs(); ?>
+		<?php
+		if ( ! $ywp_own ) {
+			ywp_crumbs();
+		}
+		?>
 		<?php if ( ! $ywp_has_h1 ) : ?>
 			<h1 class="yw-ti"><?php the_title(); ?></h1>
 		<?php endif; ?>
-		<div class="yw-prose entry-content">
+		<div class="<?php echo $ywp_own ? 'ys-own' : 'yw-prose entry-content'; ?>">
 			<?php
 			the_content();
 			wp_link_pages( array( 'before' => '<nav class="yw-pager">', 'after' => '</nav>' ) );

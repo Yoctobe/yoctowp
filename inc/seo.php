@@ -21,6 +21,7 @@ function ywp_description() {
 	} else {
 		$t = get_bloginfo( 'description' );
 	}
+	$t = (string) apply_filters( 'ywp_description', $t );
 	return $t ? wp_html_excerpt( $t, 155, '…' ) : '';
 }
 
@@ -64,7 +65,7 @@ add_action( 'wp_head', function () {
 		'name'  => get_bloginfo( 'name' ),
 		'inLanguage' => get_bloginfo( 'language' ),
 	) );
-	if ( is_single() ) {
+	if ( is_singular( 'post' ) ) {
 		$p       = get_queried_object();
 		$graph[] = array_filter( array(
 			'@type'            => 'Article',
@@ -110,11 +111,12 @@ function ywp_trail() {
 		}
 		$t[] = array( get_the_title(), '' );
 	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$t   = apply_filters( 'ywp_trail_term', $t, get_queried_object() );
 		$t[] = array( single_term_title( '', false ), '' );
 	} elseif ( is_search() ) {
 		$t[] = array( ywp_t( 'Search' ), '' );
 	}
-	return $t;
+	return (array) apply_filters( 'ywp_trail', $t );
 }
 
 function ywp_crumbs() {

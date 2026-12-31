@@ -30,6 +30,7 @@ function ywp_site() {
 		'drop'    => array(),
 		'look'    => '',
 		'footer'  => array(),
+		'shop'    => array(),
 	);
 	$yoctobe = array(
 		'logo'    => '',
@@ -186,6 +187,7 @@ function ywp_site() {
 			'footer'  => array(
 				'logo'     => $u . '2026/12/yoctobe-wordmark-white-v2.svg',
 				'contacts' => array(
+					array( $fr ? 'Téléphone' : 'Phone', $fr ? '+44 151 453 9994' : '0151 453 9994', 'tel:+441514539994' ),
 					array( $fr ? 'E-mail' : 'Email', 'contact@yoctobe.com', 'mailto:contact@yoctobe.com' ),
 					array( 'Commercial', 'commercial@yoctobe.com', 'mailto:commercial@yoctobe.com' ),
 					array( $fr ? 'Support technique' : 'Technical support', '+44 7737340349', 'https://wa.me/447737340349' ),
@@ -214,6 +216,57 @@ function ywp_site() {
 					) ),
 				),
 			) + $yoctobe,
+		) );
+	} elseif ( false !== strpos( $host, 'mintgear.' ) ) {
+		$cat  = '/product-category/';
+		$hdmi = $cat . 'electronics/gaming/4k-8k-hdmi-cables-ultra-high-speed-2-1-gaming-apple-tv/';
+		$site = array_merge( $site, array(
+			'accent'  => '#314443',
+			'logo'    => '/wp-content/uploads/2025/01/Screenshot_2025-08-26_at_23.50.57-removebg-preview-400x60.png',
+			'logo_wh' => array( 170, 26 ),
+			'mono'    => false,
+			'menu'    => 'menu-marketplace-2',
+			'shop'    => array(
+				'hi'       => '#fecb08',
+				'hi_ink'   => '#1f2b2a',
+				'phone'    => array( 'Call us', '0151 453 9994', 'tel:+441514539994' ),
+				'contact'  => array( 'Contact us', '/contact-us/' ),
+				'returns'  => array( 30, '/returns/' ),
+				'delivery' => array( 3, 5, 'GB', 'GBP' ),
+				'promise'  => array(
+					array( 'van', 'Free UK delivery', 'Royal Mail, 3 to 5 working days. Posted from UK stock, no minimum spend.', '' ),
+					array( 'back', '30-day returns', 'You pay the return postage, unless the item is faulty.', array( 'How returns work', '/returns/' ) ),
+					array( 'lock', 'Secure payment', 'Card, Apple Pay or Google Pay, through Stripe.', '' ),
+				),
+				'pay'      => 'Visa, Mastercard, American Express, Apple Pay and Google Pay, through Stripe',
+			),
+			'footer'  => array(
+				'about'  => 'Everyday electronics at a fair price, posted free from UK stock.',
+				'mail'   => 'contact@mintgear.co.uk',
+				'social' => array(),
+				'cols'   => array(
+					array( 'Shop', '/shop/', array(
+						array( 'HDMI cables', $hdmi ),
+						array( 'Phone accessories', $cat . 'accessories/' ),
+						array( 'Smart watches', $cat . 'electronics/smart-watches/' ),
+						array( 'Laptop sleeves', $cat . 'electronics/computer/laptops/' ),
+						array( 'All products', '/shop/' ),
+					) ),
+					array( 'Help', '', array(
+						array( 'Track your order', '/track-you-order/' ),
+						array( 'Delivery and payment questions', '/faqs/' ),
+						array( 'Returns and refunds', '/returns/' ),
+						array( 'Contact us', '/contact-us/' ),
+					) ),
+					array( 'MintGear', '', array(
+						array( 'About us', '/about-us/' ),
+						array( 'Guides', '/blog/' ),
+						array( 'Terms of service', '/terms-of-service/' ),
+						array( 'Privacy policy', '/privacy-policy/' ),
+					) ),
+				),
+				'legal'  => '© ' . gmdate( 'Y' ) . ' MintGear, a brand of Yoctobe Ltd. Registered in England and Wales, company number 16256967. Registered office: 49 Jamaica Street, Liverpool, L1 0AH.',
+			),
 		) );
 	}
 
@@ -248,6 +301,9 @@ function ywp_preset_css() {
 	}
 	if ( isset( $s['logo_wh'] ) && 200 !== (int) $s['logo_wh'][0] ) {
 		$css .= '@media (min-width:1101px){.yw-brand img{width:' . (int) $s['logo_wh'][0] . 'px}}';
+	}
+	if ( ! empty( $s['shop']['hi'] ) ) {
+		$css .= ':root{--ys-hi:' . $s['shop']['hi'] . ';--ys-hi-ink:' . $s['shop']['hi_ink'] . '}';
 	}
 	if ( $s['canvas'] && '#f5f5f5' !== strtolower( $s['canvas'] ) && sanitize_hex_color( $s['canvas'] ) ) {
 		$css .= 'html:not([data-theme=dark]){--yw-cv:' . $s['canvas'] . '}';

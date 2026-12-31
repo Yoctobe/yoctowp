@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'YWP_VER', '0.7.5' );
+define( 'YWP_VER', '0.8.0' );
 
 require get_template_directory() . '/inc/lang.php';
 require get_template_directory() . '/inc/presets.php';
@@ -14,6 +14,9 @@ require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/update.php';
 require get_template_directory() . '/inc/cleanup.php';
 require get_template_directory() . '/inc/look.php';
+if ( class_exists( 'WooCommerce' ) ) {
+	require get_template_directory() . '/inc/shop.php';
+}
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
@@ -100,6 +103,14 @@ function ywp_icon( $name ) {
 		'find'  => '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
 		'left'  => '<path d="m14.5 6-6 6 6 6"/>',
 		'right' => '<path d="m9.5 6 6 6-6 6"/>',
+		'phone' => '<path d="M6.6 3.5h2.7l1.6 4.2-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2 4.2 1.6v2.7a2.1 2.1 0 0 1-2.3 2.1A16.4 16.4 0 0 1 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/>',
+		'bag'   => '<path d="M5.5 8h13l1 12.5h-15z"/><path d="M8.7 10.5V7a3.3 3.3 0 0 1 6.6 0v3.5"/>',
+		'user'  => '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.9-3.8 3.8-5.8 7.5-5.8s6.6 2 7.5 5.8"/>',
+		'home'  => '<path d="M4 11.2 12 4.5l8 6.7V20h-5.5v-5.5h-5V20H4z"/>',
+		'grid'  => '<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>',
+		'lock'  => '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.3 10.5V7.700a3.7 3.7 0 0 1 7.4 0v2.8"/>',
+		'van'   => '<path d="M2.5 6.5h11.500v10H2.500zM14 10h4l3.5 3.5v3H14z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
+		'back'  => '<path d="M8 5 4 9l4 4"/><path d="M4 9h10.500a5 5 0 0 1 0 10H9"/>',
 	);
 	return isset( $d[ $name ] ) ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d[ $name ] . '</svg>' : '';
 }
@@ -229,5 +240,5 @@ function ywp_related( $p, $n = 3 ) {
 
 /* ---------- The one script: sticky header, menu on phones, colour mode, back to top ---------- */
 add_action( 'wp_footer', function () {
-	echo "<script>(function(d){var h=d.querySelector('.yw-hd'),n=d.getElementById('yw-nav'),s=d.querySelector('.yw-shade'),b=d.querySelector('.yw-burger'),t=d.querySelector('.yw-totop'),m=d.querySelector('.yw-mode');function st(){h.classList.toggle('yw-stuck',scrollY>8);t&&t.classList.toggle('yw-on',scrollY>700)}addEventListener('scroll',st,{passive:true});st();function nav(o){n.classList.toggle('yw-open',o);s.classList.toggle('yw-open',o);b.setAttribute('aria-expanded',o);d.documentElement.style.overflow=o?'hidden':'';(o?n.querySelector('button'):b).focus()}b.onclick=function(){nav(!n.classList.contains('yw-open'))};s.onclick=function(){nav(false)};n.querySelector('.yw-nav-x').onclick=function(){nav(false)};addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('yw-open'))nav(false)});if(m)m.onclick=function(){var k=d.documentElement.dataset.theme=='dark'?'light':'dark';ywpMode(k);try{localStorage.setItem('ywp-theme',k)}catch(e){}};if(t)t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};d.querySelectorAll('.yw-scroller').forEach(function(x){var u=x.querySelector('ul');x.querySelectorAll('button').forEach(function(q,i){q.onclick=function(){u.scrollBy({left:(i?1:-1)*u.clientWidth*.8,behavior:'smooth'})}})})})(document)</script>\n";
+	echo "<script>(function(d){var h=d.querySelector('.yw-hd'),n=d.getElementById('yw-nav'),s=d.querySelector('.yw-shade'),b=d.querySelector('.yw-burger'),t=d.querySelector('.yw-totop'),m=d.querySelector('.yw-mode');if(!h||!n||!b)return;function st(){h.classList.toggle('yw-stuck',scrollY>8);t&&t.classList.toggle('yw-on',scrollY>700)}addEventListener('scroll',st,{passive:true});st();function nav(o){n.classList.toggle('yw-open',o);s.classList.toggle('yw-open',o);b.setAttribute('aria-expanded',o);d.documentElement.style.overflow=o?'hidden':'';(o?n.querySelector('button'):b).focus()}b.onclick=function(){nav(!n.classList.contains('yw-open'))};s.onclick=function(){nav(false)};n.querySelector('.yw-nav-x').onclick=function(){nav(false)};addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('yw-open'))nav(false)});if(m)m.onclick=function(){var k=d.documentElement.dataset.theme=='dark'?'light':'dark';ywpMode(k);try{localStorage.setItem('ywp-theme',k)}catch(e){}};if(t)t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};d.querySelectorAll('.yw-scroller').forEach(function(x){var u=x.querySelector('ul');x.querySelectorAll('button').forEach(function(q,i){q.onclick=function(){u.scrollBy({left:(i?1:-1)*u.clientWidth*.8,behavior:'smooth'})}})})})(document)</script>\n";
 }, 30 );

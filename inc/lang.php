@@ -158,6 +158,11 @@ function ywp_menu_id( $loc ) {
 	if ( 'main-menu' !== $loc ) {
 		return 0;
 	}
+	$site = ywp_site();
+	$own  = empty( $site['menu'] ) ? false : wp_get_nav_menu_object( $site['menu'] );
+	if ( $own ) {
+		return (int) $own->term_id;
+	}
 	$lang = ywp_lang();
 	$best = 0;
 	foreach ( wp_get_nav_menus() as $m ) {

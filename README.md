@@ -13,6 +13,16 @@ A light, elegant WordPress theme for product and company sites, by [Yoctobe](htt
 
 Requires WordPress 6.1 and PHP 7.4 or newer. Licence: GPL-2.0-or-later. Public Sans: SIL Open Font License 1.1. Social icons: Simple Icons, CC0.
 
+## Shop
+
+With WooCommerce active and a `shop` part in the site's settings (`inc/presets.php`), the theme becomes a shop: header with product search, phone and basket, product lists, product pages, basket, a checkout without distractions, and account pages. WooCommerce keeps doing the selling.
+
+- One inlined stylesheet (about 7 KB compressed) and one small script. jQuery loads only on products with a choice (colour, size), the basket and the checkout.
+- Add to basket without leaving the page, "Buy now", pictures that slide with a finger, colour buttons, stars chosen without a script.
+- Delivery and returns are added to the product data that Google reads.
+
+`inc/shop.php` holds the logic, `inc/shop/` the header and footer, `woocommerce/` the templates, `assets/shop.css` and `assets/shop.js` the look and the script. On a site without WooCommerce none of it is loaded.
+
 ## Settings
 
 Appearance > Customise > Yoctowp: accent colour, light and dark switch, contact band, plugin file diet, hardening.
