@@ -198,3 +198,5 @@ form.checkout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:22px;al
 .wpa-test-msg{display:none!important}
 /* The page itself already says what to type in the tracking form. */
 .yw-prose p~.woocommerce form.track_order>p:first-of-type{display:none}
+/* A message at the top of the checkout must not push the order summary out of its column. */
+@media (min-width:961px){form.checkout:has(>:is(.woocommerce-NoticeGroup,.woocommerce-error)) #customer_details{grid-row:2/span 2}form.checkout>#customer_details{grid-column:1}form.checkout>#order_review{grid-column:2}}
