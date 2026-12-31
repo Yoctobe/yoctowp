@@ -346,6 +346,23 @@ add_filter( 'ywp_description', function ( $t ) {
 	return get_bloginfo( 'name' ) . ', ' . woocommerce_page_title( false ) . ': ' . implode( '; ', array_map( 'html_entity_decode', $names ) ) . '.';
 } );
 
+/* The description written for a list in the site settings, else the one above, where the SEO plugin has none. */
+function ywp_shop_about( $t ) {
+	if ( $t || ! ywp_shop() || ! ( is_shop() || is_product_taxonomy() ) || is_paged() ) {
+		return $t;
+	}
+	$shop = ywp_shop();
+	$path = trailingslashit( '/' . ltrim( (string) $GLOBALS['wp']->request, '/' ) );
+	return isset( $shop['about'][ $path ] ) ? $shop['about'][ $path ] : (string) apply_filters( 'ywp_description', '' );
+}
+add_filter( 'ywp_description', function ( $t ) {
+	$shop = ywp_shop();
+	$path = trailingslashit( '/' . ltrim( isset( $GLOBALS['wp']->request ) ? (string) $GLOBALS['wp']->request : '', '/' ) );
+	return $t || empty( $shop['about'][ $path ] ) ? $t : $shop['about'][ $path ];
+}, 5 );
+add_filter( 'wpseo_metadesc', 'ywp_shop_about', 20 );
+add_filter( 'wpseo_opengraph_desc', 'ywp_shop_about', 20 );
+
 /** Delivery and returns on every offer, so that the product can be shown with both in Google. */
 add_filter( 'woocommerce_structured_data_product', function ( $data ) {
 	$shop = ywp_shop();

@@ -239,6 +239,13 @@ function ywp_site() {
 					array( 'lock', 'Secure payment', 'Card, Apple Pay or Google Pay, through Stripe.', '' ),
 				),
 				'pay'      => 'Visa, Mastercard, American Express, Apple Pay and Google Pay, through Stripe',
+				'about'    => array(
+					'/shop/'                                  => 'HDMI cables, phone cases, screen protectors, earbuds, smart watches and laptop sleeves in UK stock. Free UK delivery and 30-day returns.',
+					$hdmi                                     => 'HDMI cables and extension leads from 1 m to 3 m for PS5, Xbox, Switch 2, Apple TV 4K and monitors. UK stock, free UK delivery, 30-day returns.',
+					$cat . 'accessories/'                     => 'Cases and tempered glass for iPhone 16 Pro and Pro Max, plus a car mount and earbuds. UK stock, free UK delivery, 30-day returns.',
+					$cat . 'electronics/smart-watches/'       => 'Smart watches in UK stock, with free UK delivery and 30-day returns. See the screen size, functions and price before you order.',
+					$cat . 'electronics/computer/laptops/'    => 'Laptop sleeves in UK stock for screens up to 14 inches, with free UK delivery and 30-day returns.',
+				),
 			),
 			'footer'  => array(
 				'about'  => 'Everyday electronics at a fair price, posted free from UK stock.',
