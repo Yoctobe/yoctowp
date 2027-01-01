@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'YWP_VER', '0.7.8' );
+define( 'YWP_VER', '0.7.9' );
 
 require get_template_directory() . '/inc/lang.php';
 require get_template_directory() . '/inc/presets.php';
@@ -14,6 +14,7 @@ require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/update.php';
 require get_template_directory() . '/inc/cleanup.php';
 require get_template_directory() . '/inc/look.php';
+require get_template_directory() . '/inc/images.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
