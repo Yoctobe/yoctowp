@@ -34,7 +34,7 @@ if ( ! empty( $ywp_site['ask'] ) && get_theme_mod( 'ywp_ask', 1 ) ) : ?>
 <div class="yw-badges">
 	<ul class="yw-in">
 		<?php foreach ( $ywp_site['badges'] as $ywp_b ) : ?>
-			<li><?php if ( $ywp_b[2] ) : ?><a href="<?php echo esc_url( ywp_url( $ywp_b[2] ) ); ?>"><?php endif; ?><img src="<?php echo esc_url( ywp_url( $ywp_b[0] ) ); ?>" alt="<?php echo esc_attr( $ywp_b[1] ); ?>" height="38" loading="lazy" decoding="async"><?php if ( $ywp_b[2] ) : ?></a><?php endif; ?></li>
+			<li><?php if ( $ywp_b[2] ) : ?><a href="<?php echo esc_url( ywp_url( $ywp_b[2] ) ); ?>"><?php endif; ?><img src="<?php echo esc_url( ywp_img_fit( ywp_url( $ywp_b[0] ) ) ); ?>" alt="<?php echo esc_attr( $ywp_b[1] ); ?>" height="38" loading="lazy" decoding="async"><?php if ( $ywp_b[2] ) : ?></a><?php endif; ?></li>
 		<?php endforeach; ?>
 	</ul>
 </div>

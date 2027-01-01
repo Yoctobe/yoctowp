@@ -95,6 +95,16 @@ add_filter( 'the_content', function ( $html ) {
 }, 1000 );
 
 /* ---------- "Latest articles" short codes of the old theme ---------- */
+/* Pinned posts lead the list. Done in the ordering, so the number of cards and the page numbers stay right. */
+add_filter( 'posts_orderby', function ( $orderby, $query ) {
+	global $wpdb;
+	$ids = $query->get( 'ywp_pinned_first' ) ? array_filter( array_map( 'absint', (array) get_option( 'sticky_posts' ) ) ) : array();
+	if ( ! $ids ) {
+		return $orderby;
+	}
+	return "CASE WHEN {$wpdb->posts}.ID IN (" . implode( ',', $ids ) . ") THEN 0 ELSE 1 END, " . $orderby;
+}, 10, 2 );
+
 function ywp_blog_shortcode( $atts ) {
 	$a = shortcode_atts( array(
 		'items'           => 4,
@@ -106,12 +116,19 @@ function ywp_blog_shortcode( $atts ) {
 	), (array) $atts );
 	$scroll = 'carousel' === $a['design'];
 	$paged  = $scroll || 'no' !== $a['hide_pagination'] ? 1 : max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+	$count  = max( 1, min( 24, (int) $a['items'] ) );
+	$cols   = max( 1, min( 4, (int) $a['columns'] ) );
+	// A carousel needs more cards than fit across, or its arrows have nowhere to go.
+	if ( $scroll ) {
+		$count = max( $count, $cols * 3 );
+	}
 	$args   = array(
 		'post_type'           => 'post',
 		'post_status'         => 'publish',
-		'posts_per_page'      => max( 1, min( 24, (int) $a['items'] ) ),
+		'posts_per_page'      => $count,
 		'paged'               => $paged,
 		'ignore_sticky_posts' => true,
+		'ywp_pinned_first'    => true,
 		'has_password'        => false,
 		'no_found_rows'       => 1 === $paged && 'no' !== $a['hide_pagination'],
 	);
@@ -122,7 +139,6 @@ function ywp_blog_shortcode( $atts ) {
 	if ( ! $q->have_posts() ) {
 		return '';
 	}
-	$cols = max( 1, min( 4, (int) $a['columns'] ) );
 	$out  = '<ul class="yw-cards' . ( $scroll ? ' yw-cards--scroll' : '' ) . '" style="--yw-cols:' . $cols . '">';
 	while ( $q->have_posts() ) {
 		$q->the_post();

@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'YWP_VER', '0.7.7' );
+define( 'YWP_VER', '0.7.9' );
 
 require get_template_directory() . '/inc/lang.php';
 require get_template_directory() . '/inc/presets.php';
@@ -14,6 +14,7 @@ require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/shop/update.php';
 require get_template_directory() . '/inc/cleanup.php';
 require get_template_directory() . '/inc/look.php';
+require get_template_directory() . '/inc/images.php';
 require get_template_directory() . '/inc/shop/edition.php';
 
 add_action( 'after_setup_theme', function () {
@@ -182,8 +183,12 @@ function ywp_card( $p, $mode = 'full' ) {
 		$out .= '<a class="yw-card-img" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $img . '</a>';
 	}
 	$out .= '<div class="yw-card-b">';
-	if ( $cats ) {
-		$out .= '<p class="yw-card-k">' . esc_html( $cats[0]->name ) . '</p>';
+	$kicker = $cats ? esc_html( $cats[0]->name ) : '';
+	if ( is_sticky( $p->ID ) ) {
+		$kicker = '<span class="yw-pin">' . esc_html( ywp_t( 'Featured' ) ) . '</span>' . $kicker;
+	}
+	if ( $kicker ) {
+		$out .= '<p class="yw-card-k">' . $kicker . '</p>';
 	}
 	$out .= '<h3 class="yw-card-t"><a href="' . esc_url( $link ) . '">' . esc_html( get_the_title( $p ) ) . '</a></h3>';
 	if ( 'full' === $mode ) {
@@ -231,5 +236,5 @@ function ywp_related( $p, $n = 3 ) {
 
 /* ---------- The one script: sticky header, menu on phones, colour mode, back to top ---------- */
 add_action( 'wp_footer', function () {
-	echo "<script>(function(d){var h=d.querySelector('.yw-hd'),n=d.getElementById('yw-nav'),s=d.querySelector('.yw-shade'),b=d.querySelector('.yw-burger'),t=d.querySelector('.yw-totop'),m=d.querySelector('.yw-mode');if(!h||!n||!b)return;function st(){h.classList.toggle('yw-stuck',scrollY>8);t&&t.classList.toggle('yw-on',scrollY>700)}addEventListener('scroll',st,{passive:true});st();function nav(o){n.classList.toggle('yw-open',o);s.classList.toggle('yw-open',o);b.setAttribute('aria-expanded',o);d.documentElement.style.overflow=o?'hidden':'';(o?n.querySelector('button'):b).focus()}b.onclick=function(){nav(!n.classList.contains('yw-open'))};s.onclick=function(){nav(false)};n.querySelector('.yw-nav-x').onclick=function(){nav(false)};addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('yw-open'))nav(false)});if(m)m.onclick=function(){var k=d.documentElement.dataset.theme=='dark'?'light':'dark';ywpMode(k);try{localStorage.setItem('ywp-theme',k)}catch(e){}};if(t)t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};d.querySelectorAll('.yw-scroller').forEach(function(x){var u=x.querySelector('ul');x.querySelectorAll('button').forEach(function(q,i){q.onclick=function(){u.scrollBy({left:(i?1:-1)*u.clientWidth*.8,behavior:'smooth'})}})})})(document)</script>\n";
+	echo "<script>(function(d){var h=d.querySelector('.yw-hd'),n=d.getElementById('yw-nav'),s=d.querySelector('.yw-shade'),b=d.querySelector('.yw-burger'),t=d.querySelector('.yw-totop'),m=d.querySelector('.yw-mode');if(!h||!n||!b)return;function st(){h.classList.toggle('yw-stuck',scrollY>8);t&&t.classList.toggle('yw-on',scrollY>700)}addEventListener('scroll',st,{passive:true});st();function nav(o){n.classList.toggle('yw-open',o);s.classList.toggle('yw-open',o);b.setAttribute('aria-expanded',o);d.documentElement.style.overflow=o?'hidden':'';(o?n.querySelector('button'):b).focus()}b.onclick=function(){nav(!n.classList.contains('yw-open'))};s.onclick=function(){nav(false)};n.querySelector('.yw-nav-x').onclick=function(){nav(false)};addEventListener('keydown',function(e){if(e.key=='Escape'&&n.classList.contains('yw-open'))nav(false)});if(m)m.onclick=function(){var k=d.documentElement.dataset.theme=='dark'?'light':'dark';ywpMode(k);try{localStorage.setItem('ywp-theme',k)}catch(e){}};if(t)t.onclick=function(){scrollTo({top:0,behavior:'smooth'})};d.querySelectorAll('.yw-scroller').forEach(function(x){var u=x.querySelector('ul'),a=x.querySelectorAll('button');a.forEach(function(q,i){q.onclick=function(){var max=u.scrollWidth-u.clientWidth,l=u.scrollLeft,to=l+(i?1:-1)*u.clientWidth;if(i&&l>=max-4)to=0;else if(!i&&l<=4)to=max;u.scrollTo({left:to,behavior:'smooth'})}});function fit(){var n=u.scrollWidth-u.clientWidth<5;a.forEach(function(q){q.hidden=n})}addEventListener('resize',fit,{passive:true});fit()})})(document)</script>\n";
 }, 30 );

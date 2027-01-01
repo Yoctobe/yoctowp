@@ -5,6 +5,7 @@ A light, elegant WordPress theme for product and company sites, by [Yoctobe](htt
 - **Pages keep their own design.** A page that carries its own style sheet is shown edge to edge and left exactly as written. Plain text pages get a title and a reading column.
 - **Articles** get a calm reading layout: breadcrumb, category, title, cover, related articles, previous and next.
 - **Fast.** One inlined stylesheet (about 5 KB compressed), one inline script of under 1 KB, no jQuery, no frameworks, no requests to other sites. Public Sans is served from the theme.
+- **Images.** Pictures served from the site's own uploads go out as WebP. The copies are made on the server, beside the originals, the first time a page shows them. No image plugin and no outside service.
 - **Light and dark mode**, light by default, without a flash on reload.
 - **Polylang.** A menu per language, a language switch in the header, theme texts in English and French.
 - **SEO.** One `h1` per page, breadcrumbs, clean headings. With Yoast, Rank Math, AIOSEO, SEOPress or The SEO Framework active, the plugin owns the tags; without one the theme prints description, social tags and structured data.
